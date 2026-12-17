@@ -1,0 +1,434 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		D3B7A11E0000000000000001 /* Link DebraillerInference */ = {
+			isa = PBXBuildFile;
+			productRef = D3B7A11E0000000000000002;
+		};
+		D3B7A11E0000000000000002 /* DebraillerInference */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3B7A11E0000000000000003;
+			productName = DebraillerInference;
+		};
+		D3B7A11E0000000000000003 /* Local Debrailler Core package */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../debrailler-core";
+		};
+		19306FFBCB771A48BD195A01 /* Link OpenCV */ = {
+			isa = PBXBuildFile;
+			productRef = 19306FFBCB771A48BD195A02;
+		};
+		19306FFBCB771A48BD195A02 /* OpenCV */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 19306FFBCB771A48BD195A03;
+			productName = OpenCV;
+		};
+		19306FFBCB771A48BD195A03 /* opencv-spm */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/yeatse/opencv-spm.git";
+			requirement = { kind = exactVersion; version = 5.0.0; };
+		};
+		D24B19CB02A04C2EA5962C91 /* Link NaturalSceneCore */ = {
+			isa = PBXBuildFile;
+			productRef = D24B19CB02A04C2EA5962C92;
+		};
+		D24B19CB02A04C2EA5962C01 /* Link BrailleTranslation */ = {
+			isa = PBXBuildFile;
+			productRef = D24B19CB02A04C2EA5962C02;
+		};
+		899CF877B589DA68C8985651 /* Link PageRectification */ = {
+			isa = PBXBuildFile;
+			productRef = A91E6A4D4A4EE56DAE412F7D;
+		};
+		2DDF3099B173BEC4C6CDEC48 /* DebraillerUITests app proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1C5FC51E681E2E32D9582B37;
+			proxyType = 1;
+			remoteGlobalIDString = 2C3E17FBA94945799AA4BFF2;
+			remoteInfo = Debrailler;
+		};
+		6F936E03D54C3C6A568B7095 /* DebraillerTests app proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1C5FC51E681E2E32D9582B37;
+			proxyType = 1;
+			remoteGlobalIDString = 2C3E17FBA94945799AA4BFF2;
+			remoteInfo = Debrailler;
+		};
+		1A4663088AE497F38A91F95D /* Debrailler.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Debrailler.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3CB3E410A0D4B9369B39A303 /* DebraillerUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = DebraillerUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BA96334B8E667DAC3D08926E /* DebraillerTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = DebraillerTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A1E097897848C92BD2FC25AC /* AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+		ECAA219813A9DB1AE0F7AC4D /* AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppUITests;
+			sourceTree = "<group>";
+		};
+		FC4A695F02A8A53A129DCB9A /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		8450BFBF4E60FF5976140ACB /* DebraillerTests frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F1959A7E49B4F551D6C3465 /* Debrailler frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (D3B7A11E0000000000000001, 899CF877B589DA68C8985651, D24B19CB02A04C2EA5962C01, D24B19CB02A04C2EA5962C91, 19306FFBCB771A48BD195A01,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB8D034CD6CEBE2257E3BFA4 /* DebraillerUITests frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62BCE9422FF2D14F69AB80A1 /* Main */ = {
+			isa = PBXGroup;
+			children = (FC4A695F02A8A53A129DCB9A, A1E097897848C92BD2FC25AC, ECAA219813A9DB1AE0F7AC4D, FE0A091FDBFB3E9C31B7A1BD,);
+			sourceTree = "<group>";
+		};
+		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
+			isa = PBXGroup;
+			children = (1A4663088AE497F38A91F95D, BA96334B8E667DAC3D08926E, 3CB3E410A0D4B9369B39A303,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2C3E17FBA94945799AA4BFF2 /* Debrailler */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14D5B0C290DCEB6BFCDC3544;
+			buildPhases = (B2896173BFD3C69C49D8E520, 5B778E4C6BD05B3CD824B684, 8F1959A7E49B4F551D6C3465, 7527993403E51573931111FB, E4D9641AA9BD1408170729A9,);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (FC4A695F02A8A53A129DCB9A,);
+			name = Debrailler;
+			packageProductDependencies = (D3B7A11E0000000000000002, A91E6A4D4A4EE56DAE412F7D, D24B19CB02A04C2EA5962C02, D24B19CB02A04C2EA5962C92, 19306FFBCB771A48BD195A02,);
+			productName = Debrailler;
+			productReference = 1A4663088AE497F38A91F95D;
+			productType = "com.apple.product-type.application";
+		};
+		855DDF288456476EAF353BDC /* DebraillerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3117C2109C1BC5F3C6452A62;
+			buildPhases = (C684644D0EDA6F3F2BD1416B, 8450BFBF4E60FF5976140ACB, EADD98106395C011FB964F5C,);
+			buildRules = ();
+			dependencies = (5C77AF0822114802E6BDD091,);
+			fileSystemSynchronizedGroups = (A1E097897848C92BD2FC25AC,);
+			name = DebraillerTests;
+			packageProductDependencies = ();
+			productName = DebraillerTests;
+			productReference = BA96334B8E667DAC3D08926E;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FB6E4D3610C628786AA3E5A4 /* DebraillerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 750161862764B99F70BB8F49;
+			buildPhases = (828DB16E30B0C0D2D185B020, DB8D034CD6CEBE2257E3BFA4, C2893A16FAA87F018EF42912,);
+			buildRules = ();
+			dependencies = (A366419AF82B042BF1446F9A,);
+			fileSystemSynchronizedGroups = (ECAA219813A9DB1AE0F7AC4D,);
+			name = DebraillerUITests;
+			packageProductDependencies = ();
+			productName = DebraillerUITests;
+			productReference = 3CB3E410A0D4B9369B39A303;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		1C5FC51E681E2E32D9582B37 /* Debrailler project */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; };
+			buildConfigurationList = EA4CB304C2116E38EA8A7F98;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, ru, de, "zh-Hans", Base,);
+			mainGroup = 62BCE9422FF2D14F69AB80A1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (D3B7A11E0000000000000003, D8AC5B0A1159C54FBDCB5EA3, 19306FFBCB771A48BD195A03,);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (2C3E17FBA94945799AA4BFF2, 855DDF288456476EAF353BDC, FB6E4D3610C628786AA3E5A4,);
+		};
+		7527993403E51573931111FB /* Debrailler resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2893A16FAA87F018EF42912 /* DebraillerUITests resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EADD98106395C011FB964F5C /* DebraillerTests resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2896173BFD3C69C49D8E520 /* Build Braille map decoder */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Build Braille map decoder";
+			outputPaths = ("$(DERIVED_FILE_DIR)/libbraille_ffi.a",);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = "/bin/sh";
+			shellScript = "\"$SRCROOT/Scripts/build-rust.sh\"";
+		};
+		E4D9641AA9BD1408170729A9 /* Stage Core ML model */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Stage Core ML model";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Models",);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = "/bin/sh";
+			shellScript = "/usr/bin/python3 \"$SRCROOT/Scripts/stage-models.py\"";
+		};
+		5B778E4C6BD05B3CD824B684 /* Debrailler sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		828DB16E30B0C0D2D185B020 /* DebraillerUITests sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C684644D0EDA6F3F2BD1416B /* DebraillerTests sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C77AF0822114802E6BDD091 /* DebraillerTests app dependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C3E17FBA94945799AA4BFF2;
+			targetProxy = 6F936E03D54C3C6A568B7095;
+		};
+		A366419AF82B042BF1446F9A /* DebraillerUITests app dependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C3E17FBA94945799AA4BFF2;
+			targetProxy = 2DDF3099B173BEC4C6CDEC48;
+		};
+		24B7DFA423B1C8A2130AE03E /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				DEBRAILLER_CORE_ROOT = "$(SRCROOT)/../debrailler-core";
+				HEADER_SEARCH_PATHS = "$(inherited) \"$(DEBRAILLER_CORE_ROOT)/core/braille-ffi/include\" \"$(DEBRAILLER_CORE_ROOT)/native\"";
+				CLANG_ENABLE_MODULES = "YES";
+				CODE_SIGN_STYLE = "Automatic";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = "NO";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SDKROOT = "iphoneos";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				SWIFT_INCLUDE_PATHS = "$(inherited) \"$(DEBRAILLER_CORE_ROOT)/core/braille-ffi/include\"";
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = "1";
+				VALIDATE_PRODUCT = "YES";
+			};
+			name = Release;
+		};
+		399167C91C0876F3E6394A03 /* DebraillerUITests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = "0.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "Debrailler";
+			};
+			name = Debug;
+		};
+		39C78F8C4E3C467C6F8471EB /* DebraillerUITests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = "0.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "Debrailler";
+			};
+			name = Release;
+		};
+		40609A412964FFB79DAE9C3A /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				DEBRAILLER_CORE_ROOT = "$(SRCROOT)/../debrailler-core";
+				HEADER_SEARCH_PATHS = "$(inherited) \"$(DEBRAILLER_CORE_ROOT)/core/braille-ffi/include\" \"$(DEBRAILLER_CORE_ROOT)/native\"";
+				CLANG_ENABLE_MODULES = "YES";
+				CODE_SIGN_STYLE = "Automatic";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+				ENABLE_USER_SCRIPT_SANDBOXING = "NO";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				ONLY_ACTIVE_ARCH = "YES";
+				SDKROOT = "iphoneos";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				SWIFT_INCLUDE_PATHS = "$(inherited) \"$(DEBRAILLER_CORE_ROOT)/core/braille-ffi/include\"";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		838608C59E79DFDBB3CACD10 /* Debrailler Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "Debrailler";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Debrailler uses the rear camera to read Braille on pages, signs, and packaging.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "0.1";
+				OTHER_LDFLAGS = "$(inherited) \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		C308B0FDEDDC125B9726FDF5 /* Debrailler Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "Debrailler";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Debrailler uses the rear camera to read Braille on pages, signs, and packaging.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "0.1";
+				OTHER_LDFLAGS = "$(inherited) \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		F17A9D27FBC6D3CC1ED39DD7 /* DebraillerTests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = "0.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Debrailler.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Debrailler";
+			};
+			name = Release;
+		};
+		F9A8B1934360831434894651 /* DebraillerTests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = "0.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Debrailler.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Debrailler";
+			};
+			name = Debug;
+		};
+		14D5B0C290DCEB6BFCDC3544 /* Debrailler configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (838608C59E79DFDBB3CACD10, C308B0FDEDDC125B9726FDF5,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3117C2109C1BC5F3C6452A62 /* DebraillerTests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (F9A8B1934360831434894651, F17A9D27FBC6D3CC1ED39DD7,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		750161862764B99F70BB8F49 /* DebraillerUITests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (399167C91C0876F3E6394A03, 39C78F8C4E3C467C6F8471EB,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EA4CB304C2116E38EA8A7F98 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (40609A412964FFB79DAE9C3A, 24B7DFA423B1C8A2130AE03E,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D8AC5B0A1159C54FBDCB5EA3 /* Local iOS package */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ".";
+		};
+		A91E6A4D4A4EE56DAE412F7D /* PageRectification */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D8AC5B0A1159C54FBDCB5EA3;
+			productName = PageRectification;
+		};
+		D24B19CB02A04C2EA5962C92 /* NaturalSceneCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D8AC5B0A1159C54FBDCB5EA3;
+			productName = NaturalSceneCore;
+		};
+		D24B19CB02A04C2EA5962C02 /* BrailleTranslation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D8AC5B0A1159C54FBDCB5EA3;
+			productName = BrailleTranslation;
+		};
+	};
+	rootObject = 1C5FC51E681E2E32D9582B37 /* Project object */;
+}

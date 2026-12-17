@@ -1,0 +1,3 @@
+import DebraillerInference
+
+typealias CoreMLTileProvider = DebraillerInference.CoreMLTileProvider

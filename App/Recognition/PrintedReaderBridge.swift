@@ -1,0 +1,4 @@
+import DebraillerInference
+
+typealias PageOrientation = DebraillerInference.PageOrientation
+typealias PrintedReaderBridge = DebraillerInference.PrintedReaderBridge

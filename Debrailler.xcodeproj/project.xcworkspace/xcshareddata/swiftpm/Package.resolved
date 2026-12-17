@@ -1,0 +1,15 @@
+{
+  "originHash" : "5af5aab394fbf8fdd697f5dac329a903451dd0c13afb966aeb2b3f875050b1fb",
+  "pins" : [
+    {
+      "identity" : "opencv-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/yeatse/opencv-spm.git",
+      "state" : {
+        "revision" : "106fd4aab9a0a83d46d3700b2dc3e2d6e6c93364",
+        "version" : "5.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}

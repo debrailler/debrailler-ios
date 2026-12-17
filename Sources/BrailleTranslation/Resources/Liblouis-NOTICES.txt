@@ -1,0 +1,32 @@
+Liblouis — Braille translation and back-translation
+https://liblouis.io/
+GNU Lesser General Public License, version 2.1 or later.
+
+This build uses Liblouis 3.39.0 with a Debrailler change to the translation-table parser. The corresponding bundled source files and table headers retain the original dated copyright notices.
+
+Copyright holders named in those notices:
+The BRLTTY Team
+JJB Software, Inc.
+ViewPlus Technologies, Inc.
+American Printing House for the Blind, Inc.
+Dedicon
+SBS Schweizerische Bibliothek für Blinde, Seh- und Lesebehinderte
+DocArch
+RNIB
+Computers to Help People, Inc.
+Bert Frees
+Davy Kager
+Mike Gray
+Mesar Hameed
+Igor B. Poretsky
+Joseph Lee
+Victor Montalvao
+Bue Vester-Andersen
+Andrey Yakuboy
+Krzysztof Drewniak
+Anthony Tibbs
+Danil Kostenkov
+Ludovic Oger
+André-Abush CLAUSE
+Michel Such
+Nicolas Pitre

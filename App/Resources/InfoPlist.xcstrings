@@ -1,0 +1,34 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debrailler verwendet die Rückkamera, um Brailleschrift auf Seiten, Schildern und Verpackungen zu lesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debrailler uses the rear camera to read Braille on pages, signs, and packaging."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debrailler использует основную камеру, чтобы читать шрифт Брайля на страницах, табличках и упаковках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debrailler 使用后置相机识读书页、标牌和包装上的盲文。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

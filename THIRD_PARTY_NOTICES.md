@@ -15,18 +15,36 @@ corresponding Liblouis source including changes, notices and a practical
 permitted path to rebuild/relink with a modified library, together with the
 actual distribution terms.
 
+## App and Core
+
+Settings → Credits → Open-source licenses includes the [AGPL-3.0-only text](App/Resources/Debrailler-LICENSE.txt)
+for project-owned iOS and Core code. Keep it in sync with both LICENSE files.
+Release-specific source and relink directions and model notices remain open.
+
 ## OpenCV
 
 The application links the OpenCV XCFramework from
 [`yeatse/opencv-spm` 5.0.0](https://github.com/yeatse/opencv-spm/tree/5.0.0),
 fixed in `Package.resolved`. [OpenCV 5.0.0](https://github.com/opencv/opencv/tree/5.0.0)
 and the Swift package carry Apache-2.0. See the [bundled license](App/Resources/OpenCV-LICENSE.txt).
+[Component notices](App/Resources/OpenCV-NOTICES.txt) cover linked OpenCV
+sources, including SoftFloat, fdlibm and Bayer conversion, plus Arm KleidiCV
+and zlib. Identical conditions and disclaimers are printed once per group.
 The pinned archive has no separate LICENSE or NOTICE files. Its iOS-arm64
 slice reports libprotobuf 3.19.1, libjpeg-turbo 3.1.2-70, libwebp, libpng 1.6.57,
 KleidiCV 26.03, zlib 1.3.2 and built-in flatbuffers 25.9.23, plus a built-in
 Unicode font and DNN components. Reconcile what actually links into the
 distribution binary and preserve the applicable dependency notices before
 public distribution. This component list is not the final notice inventory.
+
+## Rust
+
+[Offline notices](App/Resources/Rust-NOTICES.txt) use Core's locked iOS crate
+texts and the Rust 1.94.1 toolchain's COPYRIGHT-library.html, COPYRIGHT.html
+and Unicode-3.0.txt. Check the actual toolchain, inline code and final link
+map on each release. The arm64 link includes addr2line 0.25.1. Verify its
+exact upstream notice before distribution, as this toolchain's copyright
+index lists earlier versions.
 
 ## Optional Jieba dictionary data
 

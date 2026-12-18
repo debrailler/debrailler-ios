@@ -58,29 +58,30 @@ private struct OpenSourceLicensesView: View {
                 }
                 .accessibilityIdentifier("license-\(notice.rawValue)")
             }
-            NavigationLink {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
-                        if let url = Bundle.main.url(forResource: "OpenCV-LICENSE", withExtension: "txt"),
-                           let text = try? String(contentsOf: url, encoding: .utf8) {
-                            Text(verbatim: text)
-                                .accessibilityIdentifier("licenseText")
-                        } else {
-                            Text("License text unavailable.")
+            ForEach(AppLicenseNotice.allCases) { notice in
+                NavigationLink {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 20) {
+                            if let text = notice.licenseText() {
+                                Text(verbatim: text)
+                                    .accessibilityIdentifier("licenseText")
+                            } else {
+                                Text("License text unavailable.")
+                            }
                         }
+                        .font(.body)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: 620, alignment: .leading)
+                        .padding(24)
+                        .frame(maxWidth: .infinity)
                     }
-                    .font(.body)
-                    .textSelection(.enabled)
-                    .frame(maxWidth: 620, alignment: .leading)
-                    .padding(24)
-                    .frame(maxWidth: .infinity)
+                    .navigationTitle(Text(verbatim: notice.title))
+                    .navigationBarTitleDisplayMode(.inline)
+                } label: {
+                    Text(verbatim: notice.title)
                 }
-                .navigationTitle("OpenCV")
-                .navigationBarTitleDisplayMode(.inline)
-            } label: {
-                Text("OpenCV")
+                .accessibilityIdentifier("license-\(notice.rawValue)")
             }
-            .accessibilityIdentifier("license-opencv")
         }
         .navigationTitle("Open-source licenses")
         .navigationBarTitleDisplayMode(.inline)

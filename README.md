@@ -4,8 +4,14 @@ Source-only release candidate. Debrailler reads embossed Braille on pages, signs
 and packaging on-device. In this candidate, recognition reports that its model
 is unavailable until you supply a matching, authorized local Core ML package.
 The candidate deliberately excludes model binaries, personal and legacy test
-media, signing material, unverified icon images, and the optional Chinese
-dictionary.
+media, signing material, and the optional Chinese dictionary.
+
+## App icon
+
+The project owner reports creating [BrailleD.png](App/Assets.xcassets/AppIcon.appiconset/BrailleD.png)
+with ChatGPT Image 2.0. The app uses the original opaque 1024 × 1024 image
+unchanged. This records the owner's account of its origin. It makes no
+claim of exclusive rights or App Store approval.
 
 ## Open the project
 

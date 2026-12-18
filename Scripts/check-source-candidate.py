@@ -2,6 +2,7 @@
 """Check the staged source-only app. This is not a rights clearance."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,13 @@ SOURCE_SUFFIXES = {".c", ".cpp", ".ctb", ".cti", ".dic", ".dis", ".h", ".hpp", "
                    ".pbxproj", ".py", ".resolved", ".sh", ".swift", ".txt", ".utb", ".uti",
                    ".xcstrings", ".xcscheme"}
 APP_PRIVACY = Path("App/Resources/PrivacyInfo.xcprivacy")
+ICON_CATALOG = Path("App/Assets.xcassets")
+ICON_SET = ICON_CATALOG / "AppIcon.appiconset"
+ICON_FILES = {
+    ICON_CATALOG / "Contents.json": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b",
+    ICON_SET / "Contents.json": "a772f44bf8f30d2a46a51115a8cb1c393c10da02adab8c8e6499432395d8ee33",
+    ICON_SET / "BrailleD.png": "d782f8ba63df661bb56815b53ec2bb0ee4e7ff956fbeed20f797cbc163339316",
+}
 LOCALES = {"en", "de", "ru", "zh-Hans"}
 NATIVE_FILES = {"binding", "dedup", "grid", "lattice", "pitch", "radial", "reader",
                 "registration", "relief", "sparse_rows", "views"}
@@ -43,14 +51,29 @@ ASSET_LOOKUP = re.compile(
 )
 
 
-def check_assetless_sources(paths: list[Path], project: str) -> None:
-    # The source candidate contains no asset catalogs; fail on common generated or named lookups.
+def check_icon_catalog(paths: list[Path], project: str) -> None:
+    # The synchronized App group needs only this icon, with no in-app asset lookups.
+    entries = {p.relative_to(ROOT) for p in (ROOT / ICON_CATALOG).rglob("*")}
+    require(entries == set(ICON_FILES) | {ICON_SET}, "Unexpected or missing app icon catalog entries")
+    for relative, digest in ICON_FILES.items():
+        path = ROOT / relative
+        require(path in paths and path.is_file() and path.resolve() == path,
+                f"Missing or symlinked app icon resource: {relative}")
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == digest,
+                f"App icon resource differs from the reviewed file: {relative}")
+
     for path in paths:
         if path.suffix == ".swift":
-            match = ASSET_LOOKUP.search(path.read_text())
-            require(match is None, f"Asset catalog lookup in source-only app: {path.relative_to(ROOT)}")
-    require(not re.search(r"\.xcassets\b|\bASSETCATALOG_COMPILER_\w+", project),
-            "Asset catalog reference in source-only Xcode project")
+            require(not ASSET_LOOKUP.search(path.read_text()),
+                    f"Unexpected asset lookup: {path.relative_to(ROOT)}")
+    setting = "ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;"
+    configs = re.findall(r"buildSettings\s*=\s*\{([^{}]*)\};\s*name = (\w+);", project)
+    wired = [name for block, name in configs
+             if setting in block and "INFOPLIST_KEY_CFBundleDisplayName =" in block]
+    require(sorted(wired) == ["Debug", "Release"] and project.count(setting) == 2,
+            "Expected AppIcon on the Debug and Release app targets only")
+    require(not re.search(r"\.xcassets\b|\bASSETCATALOG_COMPILER_\w+", project.replace(setting, "")),
+            "Unexpected asset catalog reference in Xcode project")
 
 
 def run() -> None:
@@ -58,6 +81,10 @@ def run() -> None:
     for path in paths:
         relative = path.relative_to(ROOT)
         require(not path.is_symlink(), f"Unexpected symlink: {relative}")
+        if relative in ICON_FILES:
+            continue
+        require(not any(part.lower().endswith(".xcassets") for part in relative.parts),
+                f"Unexpected catalog entry: {relative}")
         if len(relative.parts) == 1:
             require(relative.name in ROOT_FILES, f"Unexpected root file: {relative}")
         elif relative != APP_PRIVACY:
@@ -86,7 +113,7 @@ def run() -> None:
     }.items():
         require(text in (ROOT / filename).read_text(), f"Missing bundled notice: {filename}")
     project = (ROOT / "Debrailler.xcodeproj/project.pbxproj").read_text()
-    check_assetless_sources(paths, project)
+    check_icon_catalog(paths, project)
     require('relativePath = "../debrailler-core";' in project and "productName = DebraillerInference;" in project,
             "Sibling Core package is not wired")
     require("$(SRCROOT)/../../core" not in project and not re.search(r"DEVELOPMENT_TEAM\s*=", project),

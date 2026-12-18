@@ -42,9 +42,11 @@ public distribution. This component list is not the final notice inventory.
 [Offline notices](App/Resources/Rust-NOTICES.txt) use Core's locked iOS crate
 texts and the Rust 1.94.1 toolchain's COPYRIGHT-library.html, COPYRIGHT.html
 and Unicode-3.0.txt. Check the actual toolchain, inline code and final link
-map on each release. The arm64 link includes addr2line 0.25.1. Verify its
-exact upstream notice before distribution, as this toolchain's copyright
-index lists earlier versions.
+map on each release. For addr2line 0.25.1, the [Rust library lockfile](https://github.com/rust-lang/rust/blob/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/Cargo.lock#L5-L9)
+pins the [crate](https://static.crates.io/crates/addr2line/addr2line-0.25.1.crate)
+to SHA-256 `1b5d307320b3181d6d7954e663bd7c774a838b8220fe0593c86d9fb09f498b4b`.
+The app includes the [MIT notice](https://github.com/gimli-rs/addr2line/blob/f02db009deb9b441818afa49cb1b17453c1e4243/LICENSE-MIT)
+from that archive, sharing the identical permission and warranty text.
 
 ## Optional Jieba dictionary data
 

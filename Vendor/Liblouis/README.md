@@ -41,13 +41,24 @@ install actions still require the verified model inputs.
 
 ## German grade 1 patterns
 
-The pinned archive lists `tables/de-g1-core-patterns.dic` in
-`tables/Makefile.am`. Both German grade 1 tables include `de-g1-core.cti`,
-which includes that dictionary. Its SHA-256 is
+The shipped `de-g1-core-patterns.dic` matches both the [SBS 1.11.2
+file](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/tables/sbs-de-g1-core-patterns.dic)
+and the [Liblouis import](https://github.com/liblouis/liblouis/blob/f7e1352d1deffdec7c6eefaf675df126e7c11db5/tables/de-g1-core-patterns.dic).
+The Git blob is `1374b9dfe442d8328671c6653c8803688acaf8cf` and SHA-256 is
 `1ba956bb9a0f2fbf68b5d46f3d29c8d6c9d13232450c21586662b79c6c0dde17`.
-Upstream `tests/braille-specs/de-g1-dictionary.yaml` describes maketable
-and a corpus of verified translations. The tests use a subset. The
-generator in `tools/lou_maketable.d/lou_maketable.mk` writes the same
-header as this file. The dictionary itself has no license header.
-Confirm the exact inputs, regeneration recipe and coverage of the
-generated patterns before distribution.
+Both German grade 1 roots in Liblouis include `de-g1-core.cti`, which
+includes the dictionary.
+
+The [SBS changelog](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/debian/changelog#L1-L6)
+identifies maketable. The [Liblouis submission](https://github.com/liblouis/liblouis/pull/461#issuecomment-346017604)
+describes a random sample of 10,000 words per grade for tests. The
+[grade 1 test header](https://github.com/liblouis/liblouis/blob/011cfb3b5868f9e0a63092d5cfa39b0caf57fe21/tests/braille-specs/de-g1-dictionary.yaml#L8-L12)
+confirms the tests use a subset of a verified translation corpus.
+The full input corpus and exact generator configuration remain unverified.
+
+The [SBS package copyright file](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/debian/copyright#L5-L7)
+lists LGPL-3.0+ for all files and [COPYING](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/COPYING)
+contains LGPL version 3. The [Liblouis including file](https://github.com/liblouis/liblouis/blob/f7e1352d1deffdec7c6eefaf675df126e7c11db5/tables/de-g1-core.cti#L1-L23)
+states LGPL 2.1 or later. The generated dictionary carries no separate
+license header. Confirm the applicable terms, notices and source inputs
+for this dictionary before distribution.

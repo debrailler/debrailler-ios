@@ -12,6 +12,7 @@ final class AppLicenseNoticeTests: XCTestCase {
         XCTAssertTrue(opencv.contains("END OF TERMS AND CONDITIONS"))
 
         let rust = try XCTUnwrap(AppLicenseNotice.rust.licenseText())
+        XCTAssertTrue(rust.contains("addr2line 0.25.1\nCopyright (c) 2016-2018 The gimli Developers"))
         for marker in ["zmij 1.0.23", "Permission is hereby granted", "THE SOFTWARE IS PROVIDED",
                        "serde_json", "gimli", "rustc-demangle", "UNICODE LICENSE V3"] {
             XCTAssertTrue(rust.contains(marker), marker)

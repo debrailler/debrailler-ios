@@ -14,6 +14,7 @@ ROOT_FILES = {".gitignore", "LICENSE", "Package.swift", "README.md", "THIRD_PART
 SOURCE_SUFFIXES = {".c", ".cpp", ".ctb", ".cti", ".dic", ".dis", ".h", ".hpp", ".json", ".md",
                    ".pbxproj", ".py", ".resolved", ".sh", ".swift", ".txt", ".utb", ".uti",
                    ".xcstrings", ".xcscheme"}
+APP_PRIVACY = Path("App/Resources/PrivacyInfo.xcprivacy")
 LOCALES = {"en", "de", "ru", "zh-Hans"}
 NATIVE_FILES = {"binding", "dedup", "grid", "lattice", "pitch", "radial", "reader",
                 "registration", "relief", "sparse_rows", "views"}
@@ -59,9 +60,11 @@ def run() -> None:
         require(not path.is_symlink(), f"Unexpected symlink: {relative}")
         if len(relative.parts) == 1:
             require(relative.name in ROOT_FILES, f"Unexpected root file: {relative}")
-        else:
+        elif relative != APP_PRIVACY:
             require(relative.parts[0] in APP_DIRS and path.suffix in SOURCE_SUFFIXES,
                     f"Unexpected staged asset: {relative}")
+    require((ROOT / APP_PRIVACY).is_file() and ROOT / APP_PRIVACY in paths,
+            f"Missing app privacy manifest: {APP_PRIVACY}")
     strings = json.loads((ROOT / "App/Resources/Localizable.xcstrings").read_text())["strings"]
     for key in ("Credits", "Datasets", "Open-source licenses", "License text unavailable.",
                 "Chinese Simplified (Pinyin fallback)", "Two-cell Simplified (Pinyin fallback)",

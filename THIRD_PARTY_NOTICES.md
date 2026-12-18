@@ -6,7 +6,8 @@ that a public App Store, model, or dataset release has been cleared.
 ## Liblouis
 
 This app builds [Liblouis 3.39.0](https://github.com/liblouis/liblouis/tree/011cfb3b5868f9e0a63092d5cfa39b0caf57fe21)
-and bundles 34 related tables. The included sources and tables retain their
+and bundles 33 table files. Two German Grade 1 files are adapted for reading.
+The forward pattern dictionary is omitted. The sources and tables retain their
 copyright and warranty notices. See the [copyright summary](Sources/BrailleTranslation/Resources/Liblouis-NOTICES.txt),
 [GNU LGPL 2.1 text](Sources/BrailleTranslation/Resources/Liblouis-LICENSE.txt)
 and [modification/build notes](Vendor/Liblouis/README.md).

@@ -62,6 +62,26 @@ to `0` never turns off a required gate. Strict builds need all authorized model
 packages supplied explicitly. A local smoke build does not clear a pending
 model or private research checkpoint.
 
+### OpenCV resources
+
+The pinned SwiftPM archive stays unchanged. Its Xcode 15 compatibility patch
+sets the static framework's `MinimumOSVersion` to `100.0`. Xcode strips the
+archive when embedding resources and creates an empty stub targeting the app's
+deployment version. The app prepares a separate copy with that version before
+the standard Embed Frameworks phase. It keeps OpenCV's own privacy manifest
+and leaves signing to Xcode.
+
+Only OpenCV currently needs this handling. The app target disables automatic
+embedding of static binary package frameworks, so check the resources and
+privacy manifests of any new static SDK. Re-audit the hashes and layout in
+`Scripts/prepare-opencv.py` on any package update. Test the resolved artifact
+with `python3 Scripts/test-prepare-opencv.py /path/to/opencv2.xcframework`.
+
+Before distribution, verify the signed archive's OpenCV stub and both
+deployment versions, compare the two privacy manifests, and run Xcode
+validation. Recheck the Rust backtrace file metadata path against the actual
+executable and link map. These checks remain open for the distribution build.
+
 ## Checks
 
 On Linux with Cargo, C++17 and OpenCV 5 development metadata:

@@ -6,7 +6,7 @@ The app builds Liblouis 3.39.0 from source using the same revision as the resear
 
 One local change in `compileTranslationTable.c` lets the rule parser return before recursively opening an included table. This releases its large scratch buffers between includes so the bundled tables can load on a 512 KiB background thread stack in a Debug build.
 
-The Swift package bundles unmodified copies of these tables and all recursive `include` dependencies from the pinned archive's `tables/` directory.
+The Swift package bundles these tables and their recursive `include` dependencies from the pinned archive's `tables/` directory.
 
 | Language | Back-translation tables |
 | --- | --- |
@@ -39,26 +39,22 @@ The Swift package compiles CLouis from these sources and Xcode links it
 into the app. A local Debug rebuild works without models. Release and
 install actions still require the verified model inputs.
 
-## German grade 1 patterns
+## German Grade 1 back-translation
 
-The shipped `de-g1-core-patterns.dic` matches both the [SBS 1.11.2
-file](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/tables/sbs-de-g1-core-patterns.dic)
-and the [Liblouis import](https://github.com/liblouis/liblouis/blob/f7e1352d1deffdec7c6eefaf675df126e7c11db5/tables/de-g1-core-patterns.dic).
-The Git blob is `1374b9dfe442d8328671c6653c8803688acaf8cf` and SHA-256 is
-`1ba956bb9a0f2fbf68b5d46f3d29c8d6c9d13232450c21586662b79c6c0dde17`.
-Both German grade 1 roots in Liblouis include `de-g1-core.cti`, which
-includes the dictionary.
+On 2026-12-18 Debrailler adapted two files under LGPL 2.1 or later.
+The [detailed root](../../Sources/BrailleTranslation/Resources/Tables/de-g1-detailed.ctb)
+now declares backward direction. The [core](../../Sources/BrailleTranslation/Resources/Tables/de-g1-core.cti)
+keeps the original eight contraction readings and the section-sign rule.
+The root keeps the apostrophe rules. Both files retain the upstream notices.
+The other 31 table files are unchanged.
 
-The [SBS changelog](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/debian/changelog#L1-L6)
-identifies maketable. The [Liblouis submission](https://github.com/liblouis/liblouis/pull/461#issuecomment-346017604)
-describes a random sample of 10,000 words per grade for tests. The
-[grade 1 test header](https://github.com/liblouis/liblouis/blob/011cfb3b5868f9e0a63092d5cfa39b0caf57fe21/tests/braille-specs/de-g1-dictionary.yaml#L8-L12)
-confirms the tests use a subset of a verified translation corpus.
-The full input corpus and exact generator configuration remain unverified.
+The [reader](../../Sources/BrailleTranslation/BrailleTranslator.swift) calls
+`lou_backTranslate` for both German options. The [upstream Grade 1 core](https://github.com/liblouis/liblouis/blob/011cfb3b5868f9e0a63092d5cfa39b0caf57fe21/tables/de-g1-core.cti)
+uses a pattern dictionary to constrain forward contractions. This version
+omits that dictionary, its include, the virtual dots and the forward rules.
+It does not support producing German Grade 1 Braille from print.
+Use the upstream tables for separate forward translation work.
 
-The [SBS package copyright file](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/debian/copyright#L5-L7)
-lists LGPL-3.0+ for all files and [COPYING](https://github.com/sbsdev/sbs-braille-tables/blob/37fd1d67e79281c724b44b4fd69b071b822351aa/COPYING)
-contains LGPL version 3. The [Liblouis including file](https://github.com/liblouis/liblouis/blob/f7e1352d1deffdec7c6eefaf675df126e7c11db5/tables/de-g1-core.cti#L1-L23)
-states LGPL 2.1 or later. The generated dictionary carries no separate
-license header. Confirm the applicable terms, notices and source inputs
-for this dictionary before distribution.
+For a clean rebuild, use a fresh derived data directory so an old copy of
+the pattern dictionary cannot remain in the resource bundle. Confirm that
+all 33 table files match the source and that no extra table files are present.

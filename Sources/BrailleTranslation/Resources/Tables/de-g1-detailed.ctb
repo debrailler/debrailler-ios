@@ -3,18 +3,8 @@
 # Das System der deutschen Blindenschrift (2015/2018)
 # http://www.bskdl.org/textschrift.html
 #
-# Differences between this table (de-g1-detailed.utb) and de-g1.utb:
-# This table is meant to be used with screen readers and note-takers
-# for both forward and backward translation.
-# Forward translation in this table is designed to give as much
-# information as possible in order for the result to be
-# back-translatable.
-# Forward translation differs from that of de-g1.utb in the following ways.
-# 1. All capital letters are marked.
-# 2. Accented letters are translated using de-accents-detailed.cti
-#    to make the translation as detailed as possible.
-# 3. "`" and "´" are translated as "'" so they won't cover other
-#    characters.
+# Debrailler modification, 2026-12-18. Back-translation only.
+# Use the local de-g1-core.cti with the upstream reading rules.
 #
 # -----------
 #-name: Deutsche Vollschrift
@@ -25,9 +15,8 @@
 #+type: literary
 #+contraction: partial
 #+grade: 1
-#+direction: both
+#+direction: backward
 #+variant: detailed
-#-has-nocross: yes
 # -----------
 #
 #  Copyright (C) 2018 SBS Schweizerische Bibliothek für Blinde, Seh- und Lesebehinderte

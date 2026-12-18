@@ -17,6 +17,44 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../debrailler-core";
 		};
+		D3B7A11E0000000000000010 /* opencv2.framework */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.framework;
+			includeInIndex = 0;
+			path = "OpenCVEmbed/opencv2.framework";
+			sourceTree = DERIVED_FILE_DIR;
+		};
+		D3B7A11E0000000000000011 /* opencv2.framework in Embed Frameworks */ = {
+			isa = PBXBuildFile;
+			fileRef = D3B7A11E0000000000000010;
+			settings = { ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy,); };
+		};
+		D3B7A11E0000000000000012 /* Prepare OpenCV resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/opencv2.framework",
+				"$(BUILT_PRODUCTS_DIR)/opencv2.framework/opencv2",
+				"$(BUILT_PRODUCTS_DIR)/opencv2.framework/Info.plist",
+				"$(BUILT_PRODUCTS_DIR)/opencv2.framework/PrivacyInfo.xcprivacy",
+				"$(SRCROOT)/Scripts/prepare-opencv.py",
+			);
+			name = "Prepare OpenCV resources";
+			outputPaths = ("$(DERIVED_FILE_DIR)/OpenCVEmbed/opencv2.framework",);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = "/bin/sh";
+			shellScript = "/usr/bin/python3 \"$SRCROOT/Scripts/prepare-opencv.py\"";
+		};
+		D3B7A11E0000000000000013 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (D3B7A11E0000000000000011,);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		19306FFBCB771A48BD195A01 /* Link OpenCV */ = {
 			isa = PBXBuildFile;
 			productRef = 19306FFBCB771A48BD195A02;
@@ -113,7 +151,7 @@
 		};
 		62BCE9422FF2D14F69AB80A1 /* Main */ = {
 			isa = PBXGroup;
-			children = (FC4A695F02A8A53A129DCB9A, A1E097897848C92BD2FC25AC, ECAA219813A9DB1AE0F7AC4D, FE0A091FDBFB3E9C31B7A1BD,);
+			children = (FC4A695F02A8A53A129DCB9A, A1E097897848C92BD2FC25AC, ECAA219813A9DB1AE0F7AC4D, D3B7A11E0000000000000010, FE0A091FDBFB3E9C31B7A1BD,);
 			sourceTree = "<group>";
 		};
 		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
@@ -125,7 +163,7 @@
 		2C3E17FBA94945799AA4BFF2 /* Debrailler */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 14D5B0C290DCEB6BFCDC3544;
-			buildPhases = (B2896173BFD3C69C49D8E520, 5B778E4C6BD05B3CD824B684, 8F1959A7E49B4F551D6C3465, 7527993403E51573931111FB, E4D9641AA9BD1408170729A9,);
+			buildPhases = (B2896173BFD3C69C49D8E520, 5B778E4C6BD05B3CD824B684, 8F1959A7E49B4F551D6C3465, 7527993403E51573931111FB, D3B7A11E0000000000000012, D3B7A11E0000000000000013, E4D9641AA9BD1408170729A9,);
 			buildRules = ();
 			dependencies = ();
 			fileSystemSynchronizedGroups = (FC4A695F02A8A53A129DCB9A,);
@@ -203,7 +241,7 @@
 			files = ();
 			inputPaths = ();
 			name = "Build Braille map decoder";
-			outputPaths = ("$(DERIVED_FILE_DIR)/libbraille_ffi.a",);
+			outputPaths = ("$(DERIVED_FILE_DIR)/libbraille_ffi.a", "$(DERIVED_FILE_DIR)/Availability.LinkFileList",);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = "/bin/sh";
 			shellScript = "\"$SRCROOT/Scripts/build-rust.sh\"";
@@ -334,7 +372,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = "0.1";
-				OTHER_LDFLAGS = "$(inherited) \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
+				OTHER_LDFLAGS = "$(inherited) -filelist \"$(DERIVED_FILE_DIR)/Availability.LinkFileList\" \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
+				PACKAGE_SKIP_AUTO_EMBEDDING_STATIC_BINARY_FRAMEWORKS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -354,7 +393,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = "0.1";
-				OTHER_LDFLAGS = "$(inherited) \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
+				OTHER_LDFLAGS = "$(inherited) -filelist \"$(DERIVED_FILE_DIR)/Availability.LinkFileList\" \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
+				PACKAGE_SKIP_AUTO_EMBEDDING_STATIC_BINARY_FRAMEWORKS = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};

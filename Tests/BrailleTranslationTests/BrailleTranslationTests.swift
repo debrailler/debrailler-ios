@@ -26,6 +26,15 @@ final class BrailleTranslationTests: XCTestCase {
         XCTAssertEqual(text, "Anna hat 12 Bücher.")
     }
 
+    func testGermanGradeOneReadingRules() async throws {
+        // All eight Grade 1 contractions, then the context-dependent section sign.
+        let words = try await BrailleTranslator.shared.translate(
+            "⠓⠡⠎ ⠓⠣⠞⠑ ⠍⠩⠝ ⠊⠹ ⠱⠥⠇⠑ ⠾⠩⠝ ⠓⠌⠎⠑⠗ ⠇⠬⠃⠑", using: .germanPartiallyContracted)
+        XCTAssertEqual(words, "haus heute mein ich schule stein häuser liebe")
+        let section = try await BrailleTranslator.shared.translate("⠬ ⠼⠁⠃", using: .germanPartiallyContracted)
+        XCTAssertEqual(section, "§  12")
+    }
+
     func testPinnedEuropeanCodesOnSignsAndPackaging() async throws {
         // Fixed six-dot transcripts from forward translation with the pinned tables.
         let cases: [(BrailleTable, String, String)] = [

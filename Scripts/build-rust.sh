@@ -7,4 +7,13 @@ if [[ ! -x "$core_root/Scripts/build-rust.sh" ]]; then
     echo "error: Debrailler Core is missing. Place the reviewed Core checkout beside this app." >&2
     exit 1
 fi
-exec "$core_root/Scripts/build-rust.sh" "$@"
+"$core_root/Scripts/build-rust.sh" "$@"
+
+# Resolve Swift and Clang availability checks with Xcode's runtime before
+# Rust std can provide its weak implementation and metadata-reading fallback.
+runtime=$(xcrun --sdk "$PLATFORM_NAME" clang -arch "${ARCHS%% *}" -print-libgcc-file-name)
+if [[ ! -f "$runtime" ]]; then
+    echo "error: Missing Xcode runtime for $PLATFORM_NAME: $runtime" >&2
+    exit 1
+fi
+printf '%s\n' "$runtime" > "$DERIVED_FILE_DIR/Availability.LinkFileList"

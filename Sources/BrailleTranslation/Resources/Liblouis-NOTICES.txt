@@ -2,31 +2,59 @@ Liblouis — Braille translation and back-translation
 https://liblouis.io/
 GNU Lesser General Public License, version 2.1 or later.
 
-This build uses Liblouis 3.39.0 with a Debrailler change to the translation-table parser. The corresponding bundled source files and table headers retain the original dated copyright notices.
+This build uses Liblouis 3.39.0 with a change to the translation-table parser (2026-11-22). Debrailler adapted the German Grade 1 tables for back-translation only (2026-12-18). The original reading rules and copyright notices are preserved. The forward pattern dictionary is omitted.
 
-Copyright holders named in those notices:
-The BRLTTY Team
-JJB Software, Inc.
-ViewPlus Technologies, Inc.
-American Printing House for the Blind, Inc.
-Dedicon
-SBS Schweizerische Bibliothek für Blinde, Seh- und Lesebehinderte
-DocArch
-RNIB
-Computers to Help People, Inc.
-Bert Frees
-Davy Kager
-Mike Gray
-Mesar Hameed
-Igor B. Poretsky
-Joseph Lee
-Victor Montalvao
-Bue Vester-Andersen
-Andrey Yakuboy
-Krzysztof Drewniak
-Anthony Tibbs
-Danil Kostenkov
-Ludovic Oger
-André-Abush CLAUSE
-Michel Such
-Nicolas Pitre
+The full GNU Lesser General Public License follows these notices.
+
+Liblouis library
+
+Based on the Linux screenreader BRLTTY, copyright (C) 1999-2006 by The BRLTTY Team
+Copyright (C) 2004, 2005, 2006 ViewPlus Technologies, Inc. www.viewplus.com
+Copyright (C) 2004, 2005, 2006 JJB Software, Inc. www.jjb-software.com
+Copyright (C) 2015 Bert Frees
+Copyright (C) 2016 Davy Kager, Dedicon
+Copyright (C) 2016 Mike Gray, American Printing House for the Blind
+Copyright (C) 2017 Bert Frees
+
+Translation tables
+
+Copyright (C) 1995-2004 by The BRLTTY Team
+Copyright (C) 1995-2004 by The BRLTTY Team. All rights reserved.
+Copyright (C) 1999-2006 by The BRLTTY Team
+Copyright (C) 2004 Computers to Help People, Inc., www.chpi.org
+Copyright (C) 2004 ViewPlus Technologies, Inc., www.viewplustech.com
+Copyright (C) 2004-2006 JJB Software, Inc. www.jjb-software.com
+Copyright (C) 2004-2006 ViewPlus Technologies, Inc. www.viewplus.com
+Copyright (C) 2004-2008 ViewPlus Technologies, Inc. www.viewplus.com
+Copyright (C) 2008 The BRLTTY Team <http://brltty.com/>
+Copyright (C) 2009 SBS Schweizerische Bibliothek für Blinde und Sehbehinderte
+Copyright (C) 2010 JJB Software, Inc. www.jjb-software.com
+Copyright (C) 2010 by JJB Software, Inc. www.jjb-software.com
+Copyright (C) 2010, 2011 DocArch <http://www.docarch.be>.
+Copyright (C) 2010, 2011 by DocArch <http://www.docarch.be>
+Copyright (C) 2012-2014 Mesar Hameed
+Copyright (C) 2013 Igor B. Poretsky
+Copyright (C) 2013-2014 Mesar Hameed
+Copyright (C) 2016 American Printing House for the Blind, Inc. www.aph.org
+Copyright (C) 2016 Joseph Lee
+Copyright (C) 2016 Ludovic Oger
+Copyright (C) 2016, 2019 Ludovic Oger
+Copyright (C) 2017 André-Abush CLAUSE
+Copyright (C) 2017 Ludovic Oger
+Copyright (C) 2017 Michel Such
+Copyright (C) 2017 Nicolas Pitre
+Copyright (C) 2017 Victor Montalvao
+Copyright (C) 2017, 2018, 2021 André-Abush CLAUSE
+Copyright (C) 2018 Bert Frees
+Copyright (C) 2018 SBS Schweizerische Bibliothek für Blinde, Seh- und Lesebehinderte
+Copyright (C) 2019-2025 RNIB <www.rnib.org.uk>
+Copyright (C) 2020 Bert Frees
+Copyright (C) 2020 Bue Vester-Andersen
+Copyright (C) 2020 RNIB, www.rnib.org.uk
+Copyright (C) 2020-2022, 2025 Andrey Yakuboy
+Copyright (C) 2021 Bert Frees
+Copyright (C) 2021 RNIB, www.rnib.org.uk
+Copyright (C) 2022 Bert Frees
+Copyright (C) 2022 Krzysztof Drewniak
+Copyright (C) 2023-2024 Anthony Tibbs
+Copyright (C) 2026 Danil Kostenkov

@@ -135,6 +135,19 @@ public enum SceneRegions {
                          x1: min(width, Int(ceil(region.x1 + dx))), y1: min(height, Int(ceil(region.y1 + dy))))
     }
 
+    /// Minimum decoded cells required to accept a whole-frame Stage-2 fallback
+    /// when Stage 1 finds no regions (e.g., tightly cropped strips). Keeps
+    /// single-cell noise on negative non-Braille images rejected.
+    public static let wholeFrameFallbackMinCells = 2
+
+    public static func wholeFrameFallbackCrop(width: Int, height: Int) -> SceneCrop {
+        SceneCrop(x0: 0, y0: 0, x1: width, y1: height)
+    }
+
+    public static func acceptsWholeFrameFallback(cellCount: Int) -> Bool {
+        cellCount >= wholeFrameFallbackMinCells
+    }
+
     public static func crops(_ regions: [SceneRegion], width: Int, height: Int,
                              settings: NaturalSceneSettings.Stage1) -> [SceneCrop] {
         let merged = mergeFragments(regions, settings: settings)

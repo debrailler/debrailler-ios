@@ -29,7 +29,11 @@ actor CoreMLNaturalSceneRecognizer: BrailleRecognizer {
         let regionModel = try autoreleasepool { try load(.region, settings: settings) }
         let raster = try NaturalSceneImage(image)
         progress(0)
-        let crops = try detectRegions(in: raster, model: regionModel, settings: settings, progress: progress)
+        let detectedCrops = try detectRegions(in: raster, model: regionModel, settings: settings, progress: progress)
+        let isWholeFrameFallback = detectedCrops.isEmpty
+        let crops = isWholeFrameFallback
+            ? [SceneRegions.wholeFrameFallbackCrop(width: raster.width, height: raster.height)]
+            : detectedCrops
         progress(0.25)
         let jobs = crops.filter { $0.width > 0 && $0.height > 0 }.map { crop in
             (crop: crop,
@@ -53,6 +57,10 @@ actor CoreMLNaturalSceneRecognizer: BrailleRecognizer {
         }
         try Task.checkCancellation()
         let decoded = NaturalTranscript.decodeScene(regionsOfCells, settings: settings)
+        if isWholeFrameFallback && !SceneRegions.acceptsWholeFrameFallback(cellCount: decoded.cells.count) {
+            progress(1)
+            return BrailleResult(text: "", width: image.width, height: image.height, cells: [])
+        }
         let cells = zip(decoded.cells, decoded.positions).map { cell, position in
             BrailleCell(center: [cell.cx, cell.cy], dots: cell.mask, score: cell.score, line: position.line,
                         col: position.col, side: "recto", box: [cell.x0, cell.y0, cell.x1, cell.y1])

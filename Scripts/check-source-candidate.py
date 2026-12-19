@@ -93,7 +93,8 @@ def run() -> None:
     require((ROOT / APP_PRIVACY).is_file() and ROOT / APP_PRIVACY in paths,
             f"Missing app privacy manifest: {APP_PRIVACY}")
     strings = json.loads((ROOT / "App/Resources/Localizable.xcstrings").read_text())["strings"]
-    for key in ("Credits", "Datasets", "Open-source licenses", "License text unavailable.",
+    for key in ("Credits", "Datasets", "Project", "Licenses", "Open-source licenses",
+                "Source code & rebuild instructions", "License text unavailable.",
                 "Chinese Simplified (Pinyin fallback)", "Two-cell Simplified (Pinyin fallback)",
                 "Chinese two-cell Simplified (Pinyin fallback)", "Couldn’t read this page", "Couldn’t read this sign"):
         require(set(strings[key]["localizations"]) == LOCALES, f"Incomplete localization: {key}")
@@ -102,10 +103,15 @@ def run() -> None:
         russian = strings[key]["localizations"]["ru"]["stringUnit"]["value"]
         require(f'"{russian}"' in scan_ui_tests, f"Russian UI test no longer checks the bundled label: {key}")
     credits = (ROOT / "App/Flow/CreditsView.swift").read_text()
-    for url in ("https://github.com/IlyaOvodov/AngelinaDataset", "https://github.com/yeluo1994/DSBI"):
-        require(url in credits, f"Dataset credit missing: {url}")
+    for url in ("https://github.com/debrailler",
+                "https://github.com/IlyaOvodov/AngelinaDataset",
+                "https://github.com/yeluo1994/DSBI",
+                "https://github.com/debrailler/debrailler-dataset"):
+        require(url in credits, f"Dataset or project credit missing: {url}")
     require("TranslationLicenseNotice.bundled" in credits, "Open-source notice list not wired")
     for filename, text in {
+        "App/Resources/Debrailler-LICENSE.txt": "MIT License",
+        "App/Resources/Models-NOTICES.txt": "OpenMMLab RTMDet-s",
         "App/Resources/OpenCV-LICENSE.txt": "Apache License",
         "Sources/BrailleTranslation/Resources/Liblouis-LICENSE.txt": "GNU LESSER GENERAL PUBLIC LICENSE",
         "Sources/BrailleTranslation/Resources/Jieba-LICENSE.txt": "Copyright (c) 2013 Sun Junyi",

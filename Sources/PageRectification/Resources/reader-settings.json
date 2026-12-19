@@ -1,6 +1,6 @@
 {
   "printed_model": {
-    "checkpoint_sha256": "1f3775c5c2845edab3d5218583356f84fb7784c974f73777299945c05cf12d7f",
+    "checkpoint_sha256": "f8a56bcd0d4ef5892cea808b06db75bd57ed46a41b12826dbd4ba98b1c42d057",
     "recto_pattern_counts": [
       0, 3552, 1007, 877, 109, 1689, 164, 1777,
       36, 280, 2540, 231, 113, 1190, 1769, 1109,
@@ -11,7 +11,7 @@
       32, 502, 801, 250, 64, 688, 65, 65,
       16, 30, 1545, 17, 675, 12, 655, 68
     ],
-    "package": "hybrid-phase4/sparse-sites/HybridBraille.mlpackage"
+    "package": "HybridBraille.mlpackage"
   },
   "outline": {
     "min_aspect": 0.45,
@@ -341,19 +341,19 @@
   },
   "natural_scene": {
     "models": {
-      "stage1_package": "natural-scene-clean/v3/coreml/NaturalStage1.mlpackage",
-      "stage1_checkpoint_sha256": "1947e2e2b2978f3ebcfd1be46d41a4269f90d51c2f4e10a15dff2759c679abb2",
-      "factorized_package": "natural-scene-clean/v3/coreml/NaturalStage2Factorized.mlpackage",
-      "factorized_checkpoint_sha256": "b50a79fe8b99b0e7edb91f34ff8e679b981bc8340b9ca5003eefb4d321793c79",
-      "hybrid_package": "natural-scene-clean/v3/coreml/NaturalStage2Hybrid.mlpackage",
-      "hybrid_checkpoint_sha256": "b73eaa841b359e831d91a69285cf75512eebc12259db17c9b707cffe64b89505"
+      "stage1_package": "NaturalStage1.mlpackage",
+      "stage1_checkpoint_sha256": "93c7c43f8fda0f11f50002fee20065d17a71d61862d675452085a5bef07f29de",
+      "factorized_package": "NaturalStage2Factorized.mlpackage",
+      "factorized_checkpoint_sha256": "a2efb42dfbd14ef0b787a01aab99edff6d0394726a3299048ae59ffa7cd5b707",
+      "hybrid_package": "NaturalStage2Hybrid.mlpackage",
+      "hybrid_checkpoint_sha256": "0439d9c91b9a79bd67f7e76e1320bb89b83f97eab3ace8f12652a31ebcf17b86"
     },
     "stage1": {
       "imgsz_px": 960,
-      "conf_thr": 0.30,
+      "conf_thr": 0.35,
       "iou_thr": 0.45,
       "fallback_imgsz_px": 1280,
-      "fallback_conf_thr": 0.45,
+      "fallback_conf_thr": 0.50,
       "fallback_small_height_frac": 0.045,
       "fallback_min_boxes": 3,
       "fallback_cover_thr": 0.75,
@@ -373,10 +373,10 @@
       "paragraph_min_wide_frac": 0.60
     },
     "stage2": {
-      "factorized_cand_thr": 0.35,
+      "factorized_cand_thr": 0.25,
       "factorized_tile_aspect_thr": 10.0,
       "factorized_tile_window_aspect": 7.0,
-      "hybrid_cand_thr": 0.30,
+      "hybrid_cand_thr": 0.25,
       "hybrid_tile_aspect_thr": 5.5,
       "hybrid_tile_window_aspect": 4.0,
       "tile_overlap": 0.35,
@@ -386,8 +386,8 @@
       "cell_match_dist_factor": 0.45,
       "cell_match_iou_thr": 0.35,
       "border_margin_px": 32.0,
-      "ensemble_w_fact": 0.70,
-      "ensemble_matched_thr": 0.42,
+      "ensemble_w_fact": 0.65,
+      "ensemble_matched_thr": 0.40,
       "ensemble_fact_solo_thr": 0.45,
       "ensemble_hyb_solo_thr": 1.0,
       "ensemble_match_dist_factor": 0.55,

@@ -1,0 +1,20 @@
+Debrailler Clean-Room Vision Models
+Apache License, Version 2.0 (reproduced below).
+
+All four on-device Core ML models (HybridBraille, NaturalStage1,
+NaturalStage2Factorized, NaturalStage2Hybrid) are trained from scratch or
+fine-tuned solely from Apache-2.0 upstream architectures and pretrained weights,
+with zero copyleft model dependencies.
+
+OpenMMLab RTMDet-s (CSPNeXt-s + CSPNeXtPAFPN)
+Source: https://github.com/open-mmlab/mmdetection
+Pretrained checkpoint: rtmdet_s_8xb32-300e_coco
+Copyright (c) OpenMMLab. All rights reserved.
+Licensed under the Apache License, Version 2.0.
+
+timm · MobileNetV4-Conv-Medium
+Source: https://github.com/huggingface/pytorch-image-models
+Pretrained checkpoint: mobilenetv4_conv_medium.e500_r224_in1k
+Copyright (c) 2019 Ross Wightman
+MobileNetV4 architecture: Google LLC
+Licensed under the Apache License, Version 2.0.

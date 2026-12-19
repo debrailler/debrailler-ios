@@ -134,7 +134,7 @@ actor CoreMLNaturalSceneRecognizer: BrailleRecognizer {
         // Check reader compatibility here. Distribution builds separately require
         // exact package hashes and a release receipt for each model.
         guard metadata?["debrailler.checkpoint.sha256"] == contract.sha256,
-              metadata?["debrailler.recipe"] == "step3a_v3_accurate",
+              metadata?["debrailler.recipe"] == "clean_room_v4",
               metadata?["debrailler.input_hw"] == contract.dimensions,
               let input, input.dataType == .float32, output?.dataType == .float32,
               contract.inputs.allSatisfy({ Self.accepts(shape: $0, input: input) }) else {

@@ -2,25 +2,37 @@ import Foundation
 
 /// Offline notices shipped in the app target. Translation notices live in the Swift package.
 enum AppLicenseNotice: String, CaseIterable, Identifiable {
+    case debrailler
+    case models
     case opencv
     case rust
-    case debrailler
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .debrailler: "Debrailler · MIT"
+        case .models: "Models · Apache-2.0"
         case .opencv: "OpenCV"
         case .rust: "Rust"
-        case .debrailler: "Debrailler · AGPL-3.0-only"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .debrailler: "MIT License"
+        case .models: "OpenMMLab RTMDet-s · timm MobileNetV4"
+        case .opencv: "Apache-2.0 · KleidiCV · zlib · BSD-3"
+        case .rust: "MIT / Apache-2.0 · Unicode-3.0"
         }
     }
 
     private var resources: [String] {
         switch self {
+        case .debrailler: ["Debrailler-LICENSE"]
+        case .models: ["Models-NOTICES", "OpenCV-LICENSE"]
         case .opencv: ["OpenCV-NOTICES", "OpenCV-LICENSE"]
         case .rust: ["Rust-NOTICES"]
-        case .debrailler: ["Debrailler-LICENSE"]
         }
     }
 

@@ -50,6 +50,11 @@ final class SceneGeometryTests: XCTestCase {
         XCTAssertEqual(SceneRegions.protect(decoded, fallback: [nested, fresh], settings: s), decoded + [fresh])
         XCTAssertEqual(SceneRegions.pad(decoded[0], width: 200, height: 100, settings: s),
                        SceneCrop(x0: 55, y0: 16, x1: 105, y1: 44))
+        XCTAssertEqual(SceneRegions.wholeFrameFallbackCrop(width: 200, height: 100),
+                       SceneCrop(x0: 0, y0: 0, x1: 200, y1: 100))
+        XCTAssertFalse(SceneRegions.acceptsWholeFrameFallback(cellCount: 0))
+        XCTAssertFalse(SceneRegions.acceptsWholeFrameFallback(cellCount: 1))
+        XCTAssertTrue(SceneRegions.acceptsWholeFrameFallback(cellCount: 2))
     }
 
     func testFragmentMergingAndDenseRowCompletion() throws {

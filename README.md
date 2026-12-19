@@ -1,12 +1,42 @@
-# Debrailler for iOS
+<p align="center">
+  <a href="App/Assets.xcassets/AppIcon.appiconset/BrailleD.png">
+    <img src="docs/images/icon.webp" alt="Debrailler app icon, the Braille letter d in blue on cream paper" width="96" height="96">
+  </a>
+</p>
+<h1 align="center">Debrailler for iOS</h1>
+<p align="center">
+  <strong>Read embossed Braille from a photo.</strong><br>
+  Turn a page, sign, or label into text you can copy and share. Works offline on iOS 17+.
+</p>
 
-On-device iOS app for reading embossed Braille on books, pages, signs, and packaging (iOS 17+). Runs 100% offline using Apple Neural Engine FP16 Core ML models, native C++/Rust page decoding from [`debrailler-core`](https://github.com/debrailler/debrailler-core), and Liblouis Braille translation.
+<p align="center">
+  <a href="#build-for-simulator">Build</a> &nbsp;·&nbsp;
+  <a href="#add-the-models">Models</a> &nbsp;·&nbsp;
+  <a href="#verification">Checks</a> &nbsp;·&nbsp;
+  <a href="#license-and-credits">License</a>
+</p>
 
-## Quick Start
+<p align="center">
+  &nbsp;<img src="docs/images/document.webp" width="252" alt="Document scanner with a Braille page illustration, camera and photo import buttons, and Single-sided selected.">&nbsp;
+  &nbsp;<img src="docs/images/sign-review.webp" width="252" alt="Sign review in dark mode. A generated Library sign shows seven Braille cells above the Inspect photo and Translate sign buttons.">&nbsp;
+</p>
 
-### 1. Clone sibling repositories
+<p align="center">
+  <em><a href="docs/images/sign-result.webp">See the example translation in print and Braille.</a></em>
+</p>
 
-Place `debrailler-ios` and `debrailler-core` side by side:
+## Read a page or sign
+
+- **Document / Book Page** — Include the whole sheet in the frame. Check the corners, orientation, and page type before translating.
+- **Sign / Packaging** — Face the label straight on. Keep all the raised dots in view and check that they’re sharp before translating.
+
+The seven cells on the sign, ⠇⠊⠃⠗⠁⠗⠽, spell **library** in uncontracted English. Expand **Raw Braille** to compare the cells with the print text. You can copy or share either version and change the Braille code without rescanning.
+
+Debrailler uses FP16 Core ML models optimized for the Apple Neural Engine, the C++ and Rust page decoder in [Debrailler Core](https://github.com/debrailler/debrailler-core), and Liblouis for translation. It supports English, French, German, Russian, Spanish, and Chinese Braille. Simplified Chinese falls back to Pinyin unless you bundle the optional Jieba dictionary.
+
+## Build for Simulator
+
+Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Run the commands below from `debrailler-ios`.
 
 ```text
 projects/
@@ -14,21 +44,13 @@ projects/
 └── debrailler-ios/
 ```
 
-### 2. Prerequisites (macOS)
+On macOS, install Xcode 16 or later with the iOS 17 SDK or newer, Python 3.9+, and stable Rust 1.94.1. Xcode resolves the pinned `opencv-spm` package for OpenCV 5.0.0 automatically.
 
-- Xcode 16+ (iOS 17+ SDK)
-- Rust stable (`1.94.1`) with iOS targets:
-  ```sh
-  rustup target add aarch64-apple-ios aarch64-apple-ios-sim
-  # Intel simulator only:
-  # rustup target add x86_64-apple-ios
-  ```
+```sh
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+```
 
-OpenCV 5.0.0 resolves automatically through the pinned `opencv-spm` Swift package.
-
-### 3. Build for iOS Simulator (Debug, no models needed)
-
-Debug builds compile cleanly without local model packages (live recognition reports model unavailable; UI, Settings, Credits, and mock tests work out of the box):
+For an unsigned Debug build on Apple silicon, run the command below. On an Intel Mac, run `rustup target add x86_64-apple-ios` and use `ARCHS=x86_64`.
 
 ```sh
 xcodebuild -project Debrailler.xcodeproj -scheme Debrailler \
@@ -36,22 +58,32 @@ xcodebuild -project Debrailler.xcodeproj -scheme Debrailler \
   CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build
 ```
 
-### 4. Stage Core ML Models (Local Debug or Release)
+You can explore the scanner, Settings, Credits, and mock tests without models. To run the app interactively, open `Debrailler.xcodeproj`, select the **Debrailler** scheme and an iPhone simulator, then choose **Run**. Live recognition reports that the model is unavailable until you add the packages below.
 
-Download or export the four clean-room Apache-2.0 Core ML packages into one directory (see [`debrailler-core/models/README.md`](../debrailler-core/models/README.md)):
+## Add the models
 
-- `HybridBraille.mlpackage` (Document reader)
-- `NaturalStage1.mlpackage` (Signs region detector)
-- `NaturalStage2Factorized.mlpackage` (Signs cell reader)
-- `NaturalStage2Hybrid.mlpackage` (Signs verifier)
+The four Core ML packages are distributed separately. Download or export the versions listed in the [Core model catalog](https://github.com/debrailler/debrailler-core/blob/main/models/README.md) into one directory.
 
-Pass the directory via `DEBRAILLER_MODEL_ROOT=/path/to/models` (or per-model overrides `DEBRAILLER_HYBRID_PACKAGE`, `DEBRAILLER_NATURAL_STAGE1_PACKAGE`, `DEBRAILLER_NATURAL_FACTORIZED_PACKAGE`, `DEBRAILLER_NATURAL_HYBRID_PACKAGE`).
+| Reader | Package | Individual build setting |
+| --- | --- | --- |
+| Document · page reader | `HybridBraille.mlpackage` | `DEBRAILLER_HYBRID_PACKAGE` |
+| Signs · region detector | `NaturalStage1.mlpackage` | `DEBRAILLER_NATURAL_STAGE1_PACKAGE` |
+| Signs · cell reader | `NaturalStage2Factorized.mlpackage` | `DEBRAILLER_NATURAL_FACTORIZED_PACKAGE` |
+| Signs · verifier | `NaturalStage2Hybrid.mlpackage` | `DEBRAILLER_NATURAL_HYBRID_PACKAGE` |
 
-Release builds, archives, and builds with `DEBRAILLER_DISTRIBUTION_BUILD=1` run `debrailler-core/tools/verify_model_release.py --surface ios` against exact package tree SHA-256 pins and receipts before compiling models with `coremlc`.
+Add `DEBRAILLER_MODEL_ROOT=/path/to/models` to the build command before `build`, or use the individual settings above to point to specific packages. Run the verifier to check the packages against the iOS settings and Core’s release receipts.
 
-## Verification Checks
+```sh
+python3 ../debrailler-core/tools/verify_model_release.py --surface ios \
+  --settings Sources/PageRectification/Resources/reader-settings.json \
+  --models-root /path/to/models
+```
 
-On Linux or macOS:
+Release builds, archives, and builds with `DEBRAILLER_DISTRIBUTION_BUILD=1` verify each package’s SHA-256 tree hash and receipt before `coremlc` compiles the models.
+
+## Verification
+
+Run the source, model staging, and Core compatibility checks on macOS or Linux.
 
 ```sh
 python3 Scripts/check-source-candidate.py
@@ -59,18 +91,22 @@ python3 Scripts/test-stage-models.py
 python3 ../debrailler-core/Scripts/check-app-contract.py Sources/PageRectification/Resources/reader-settings.json
 ```
 
-On Linux (with C++17, Rust, and OpenCV 5 dev headers):
+The Linux decoder test requires C++17, Rust, and the OpenCV 5 development headers.
 
 ```sh
 ./Scripts/build-printed-linux.sh /tmp/debrailler-printed.so --test
 ```
 
-## Notes
+On macOS, [prepare-opencv.py](Scripts/prepare-opencv.py) replaces the static framework’s placeholder `MinimumOSVersion` of `100.0` with the iOS deployment target and preserves its privacy manifest. Run this test against Xcode’s resolved framework.
 
-- **OpenCV static framework:** `Scripts/prepare-opencv.py` rewrites the pinned `opencv-spm 5.0.0` `MinimumOSVersion` stub (`100.0` → iOS deployment target) while preserving OpenCV's privacy manifest. Verify with `python3 Scripts/test-prepare-opencv.py /path/to/opencv2.xcframework`.
-- **Chinese translation:** Simplified Chinese uses Pinyin fallback by default; optional Jieba dictionary support is excluded unless bundled explicitly.
-- **App icon:** [BrailleD.png](App/Assets.xcassets/AppIcon.appiconset/BrailleD.png) was generated by the project owner with ChatGPT Image 2.0.
+```sh
+python3 Scripts/test-prepare-opencv.py /path/to/opencv2.xcframework
+```
 
-## License & Notices
+## License and credits
 
-Debrailler iOS code is licensed under the **[MIT License](LICENSE)**. Shipped clean-room models are **Apache-2.0**. Bundled libraries (Liblouis LGPL-2.1+, OpenCV Apache-2.0, Rust MIT/Apache-2.0) retain their original terms — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and **Settings → Credits → Open-source licenses** in the app.
+The iOS code uses the [MIT License](LICENSE). The four clean-room models use [Apache-2.0](App/Resources/Models-NOTICES.txt). Liblouis (LGPL-2.1 or later), OpenCV (Apache-2.0 and component licenses), and Rust (MIT or Apache-2.0) retain their own terms.
+
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [Liblouis rebuild instructions](Vendor/Liblouis/README.md), or open **Settings → Credits → Open-source licenses** in the app.
+
+The project owner created the [app icon](App/Assets.xcassets/AppIcon.appiconset/BrailleD.png) with ChatGPT Image 2.0.

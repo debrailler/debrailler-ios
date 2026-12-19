@@ -23,6 +23,13 @@ ICON_FILES = {
     ICON_SET / "Contents.json": "a772f44bf8f30d2a46a51115a8cb1c393c10da02adab8c8e6499432395d8ee33",
     ICON_SET / "BrailleD.png": "d782f8ba63df661bb56815b53ec2bb0ee4e7ff956fbeed20f797cbc163339316",
 }
+# Only the reviewed icon thumbnail and simulator captures belong in the README.
+README_IMAGES = {
+    Path("docs/images/icon.webp"): "9537c05a251f99c3407ed29cc2a1b43e29083f89f06dabf1d2cc7485e582a439",
+    Path("docs/images/document.webp"): "b766b8af337175d9df41e885e485ffb56abac05563478d52b67fed8ddfaee193",
+    Path("docs/images/sign-review.webp"): "29c2943f4eada6d82b11befc3c8574d7e5b628164b82ab7444522c39160af00c",
+    Path("docs/images/sign-result.webp"): "3394f5fff87e24baac86faf1f34f33f900cca3894730131fc053118c8ef6992f",
+}
 LOCALES = {"en", "de", "ru", "zh-Hans"}
 NATIVE_FILES = {"binding", "dedup", "grid", "lattice", "pitch", "radial", "reader",
                 "registration", "relief", "sparse_rows", "views"}
@@ -51,16 +58,16 @@ ASSET_LOOKUP = re.compile(
 )
 
 
-def check_icon_catalog(paths: list[Path], project: str) -> None:
+def check_artwork(paths: list[Path], project: str) -> None:
     # The synchronized App group needs only this icon, with no in-app asset lookups.
     entries = {p.relative_to(ROOT) for p in (ROOT / ICON_CATALOG).rglob("*")}
     require(entries == set(ICON_FILES) | {ICON_SET}, "Unexpected or missing app icon catalog entries")
-    for relative, digest in ICON_FILES.items():
+    for relative, digest in {**ICON_FILES, **README_IMAGES}.items():
         path = ROOT / relative
         require(path in paths and path.is_file() and path.resolve() == path,
-                f"Missing or symlinked app icon resource: {relative}")
+                f"Missing or symlinked artwork: {relative}")
         require(hashlib.sha256(path.read_bytes()).hexdigest() == digest,
-                f"App icon resource differs from the reviewed file: {relative}")
+                f"Artwork differs from the reviewed file: {relative}")
 
     for path in paths:
         if path.suffix == ".swift":
@@ -81,7 +88,7 @@ def run() -> None:
     for path in paths:
         relative = path.relative_to(ROOT)
         require(not path.is_symlink(), f"Unexpected symlink: {relative}")
-        if relative in ICON_FILES:
+        if relative in ICON_FILES or relative in README_IMAGES:
             continue
         require(not any(part.lower().endswith(".xcassets") for part in relative.parts),
                 f"Unexpected catalog entry: {relative}")
@@ -120,7 +127,7 @@ def run() -> None:
     }.items():
         require(text in (ROOT / filename).read_text(), f"Missing bundled notice: {filename}")
     project = (ROOT / "Debrailler.xcodeproj/project.pbxproj").read_text()
-    check_icon_catalog(paths, project)
+    check_artwork(paths, project)
     require('relativePath = "../debrailler-core";' in project and "productName = DebraillerInference;" in project,
             "Sibling Core package is not wired")
     require("$(SRCROOT)/../../core" not in project and not re.search(r"DEVELOPMENT_TEAM\s*=", project),

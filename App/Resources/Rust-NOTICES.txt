@@ -2,7 +2,7 @@ Rust standard library 1.94.1
 Revision e408947bfd200af42db322daf0fadfe7e26d3bd1
 Copyright The Rust Project Developers (https://thanks.rust-lang.org)
 Backtrace · Copyright 2014 Alex Crichton and The Rust Project Developers
-Apache-2.0 OR MIT, with separate notices for third-party components and Unicode data. The Apache License is available under OpenCV.
+Apache-2.0 OR MIT, with separate notices for third-party components and Unicode data.
 
 Backtrace dependencies include addr2line 0.25.1, object 0.37.3, gimli 0.32.3 and rustc-demangle 0.1.26.
 

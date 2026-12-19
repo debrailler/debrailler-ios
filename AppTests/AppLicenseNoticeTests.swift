@@ -2,6 +2,23 @@ import XCTest
 @testable import Debrailler
 
 final class AppLicenseNoticeTests: XCTestCase {
+    func testOpenCVPreservesDistinctLegacyNotices() throws {
+        let text = try XCTUnwrap(AppLicenseNotice.opencv.licenseText())
+        for (marker, expected) in [
+            ("Intel License Agreement", 1),
+            ("Copyright (C) 2014, Itseez, Inc, all rights reserved.", 1),
+            ("* The name of Intel Corporation may not be used to endorse or promote products", 1),
+            ("* The name of the copyright holders may not be used to endorse or promote products", 1),
+            ("* Neither the names of the copyright holders nor the names of the contributors", 1),
+            // The two older agreements share these lines but differ on endorsement.
+            ("Copyright (C) 2000, Intel Corporation, all rights reserved.", 2),
+            ("* Redistribution's in binary form must reproduce the above copyright notice,", 2),
+            ("In no event shall the Intel Corporation or contributors be liable for any direct,", 2),
+        ] {
+            XCTAssertEqual(text.components(separatedBy: marker).count - 1, expected, marker)
+        }
+    }
+
     func testNoticesInHostBundle() throws {
         let opencv = try XCTUnwrap(AppLicenseNotice.opencv.licenseText())
         for marker in ["KleidiCV 26.03", "zlib 1.3.2", "SoftFloat", "1993 by Sun Microsystems",

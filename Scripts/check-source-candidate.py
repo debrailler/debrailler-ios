@@ -113,6 +113,7 @@ def run() -> None:
         "App/Resources/Debrailler-LICENSE.txt": "MIT License",
         "App/Resources/Models-NOTICES.txt": "OpenMMLab RTMDet-s",
         "App/Resources/OpenCV-LICENSE.txt": "Apache License",
+        "App/Resources/OpenCV-NOTICES.txt": "The name of Intel Corporation may not be used to endorse or promote products",
         "Sources/BrailleTranslation/Resources/Liblouis-LICENSE.txt": "GNU LESSER GENERAL PUBLIC LICENSE",
         "Sources/BrailleTranslation/Resources/Jieba-LICENSE.txt": "Copyright (c) 2013 Sun Junyi",
         "Sources/BrailleTranslation/Resources/Liblouis-NOTICES.txt": "The BRLTTY Team",

@@ -72,7 +72,7 @@ final class SceneGeometryTests: XCTestCase {
         let s = try settings().stage2
         let canvas = SceneCanvas.window(width: 224, height: 112, arm: .factorized)
         let tensor = try SceneTensor(channels: 11, anchors: 2, values: [
-            260, 261, 120, 121, 20, 20, 24, 24, 0.8, 0.6,
+            260, 261, 120, 121, 20, 20, 24, 24, 0.6, 0.4,
             1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
         ])
         let orig = SceneCells.decodeView(tensor, arm: .factorized, view: .orig, canvas: canvas, settings: s)
@@ -85,11 +85,11 @@ final class SceneGeometryTests: XCTestCase {
         XCTAssertEqual(hflip[0].cx, 172)
         XCTAssertEqual(orig[0].cy, 48)
         XCTAssertEqual(vflip[0].cy, 64)
-        // Missing two views gives 0.8/3, below the calibrated candidate threshold.
+        // Missing two views gives 0.6/3 = 0.20, below the calibrated candidate threshold (0.25).
         XCTAssertTrue(SceneCells.fuseViews([orig, [], []], arm: .factorized, settings: s).isEmpty)
         let fused = SceneCells.fuseViews([orig, orig, []], arm: .factorized, settings: s)
         XCTAssertEqual(fused.map(\.mask), [1])
-        XCTAssertEqual(fused[0].score, Double(Float(0.8)) * 2 / 3, accuracy: 1e-10)
+        XCTAssertEqual(fused[0].score, Double(Float(0.6)) * 2 / 3, accuracy: 1e-10)
     }
 
     func testHybridLocalPeakWeightsAndReplicatedBorderRejection() throws {
@@ -121,9 +121,9 @@ final class SceneGeometryTests: XCTestCase {
         let h = cell(22, score: 0.80, bits: [0.99, 0.01, 0.50, 0.2, 0.2, 0.2])
         let result = SceneCells.ensemble(factorized: [f, cell(150)], hybrid: [h, cell(220)], settings: s)
         XCTAssertEqual(result.map(\.x0), [20, 150]) // Matched pairs keep the learned factorized geometry.
-        XCTAssertEqual(result[0].score, 0.66, accuracy: 1e-10)
+        XCTAssertEqual(result[0].score, 0.67, accuracy: 1e-10)
         XCTAssertEqual(result[0].mask, 5)
-        let faint = SceneCells.ensemble(factorized: [cell(30, score: 0.46)], hybrid: [cell(30, score: 0.30)], settings: s)
+        let faint = SceneCells.ensemble(factorized: [cell(30, score: 0.46)], hybrid: [cell(30, score: 0.26)], settings: s)
         XCTAssertTrue(faint.isEmpty) // A matched pair below threshold cannot reappear as an unpaired cell.
     }
 }

@@ -305,7 +305,8 @@ final class ScanUITests: XCTestCase {
         app.launch()
         let subjectPicker = app.segmentedControls["scanSubjectPicker"]
         XCTAssertTrue(subjectPicker.waitForExistence(timeout: 5))
-        XCTAssertGreaterThanOrEqual(subjectPicker.frame.height, 50)
+        // XCTest can report a 50-point control as 49.99999999999994 at fractional origins.
+        XCTAssertGreaterThanOrEqual(subjectPicker.frame.height, 50 - 0.001)
         app.buttons["Sign / Packaging"].tap()
         XCTAssertFalse(app.buttons["pageTypePicker"].exists)
         attachScreenshot("sign-home")

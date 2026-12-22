@@ -36,7 +36,7 @@ Debrailler uses FP16 Core ML models optimized for the Apple Neural Engine, the C
 
 ## Build for Simulator
 
-Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Use [the tested Core revision](https://github.com/debrailler/debrailler-core/tree/ba7d4b36d1a8f3eb851c192b655d69c7d81d5bce) or a compatible checkout with `Scripts/rust_notices.py`. Run the commands below from `debrailler-ios`.
+Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Use [the tested Core revision](https://github.com/debrailler/debrailler-core/tree/f67b567a60414d3c4077d3c14d0a7d609d023ea9) or a compatible checkout with `Scripts/rust_notices.py`. Run the commands below from `debrailler-ios`.
 
 ```text
 projects/

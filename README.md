@@ -91,6 +91,8 @@ python3 Scripts/test-stage-models.py
 python3 ../debrailler-core/Scripts/check-app-contract.py Sources/PageRectification/Resources/reader-settings.json
 ```
 
+The source check examines Git-tracked files, including staged additions. It checks for private data, signing material and unsafe paths. Document new artwork in [artwork sources](docs/artwork.md) and review the images for personal information.
+
 The Linux decoder test requires C++17, Rust, and the OpenCV 5 development headers.
 
 ```sh
@@ -109,4 +111,4 @@ The iOS code uses the [MIT License](LICENSE). The four clean-room models use [Ap
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and [Liblouis rebuild instructions](Vendor/Liblouis/README.md), or open **Settings → Credits → Open-source licenses** in the app.
 
-The project owner created the [app icon](App/Assets.xcassets/AppIcon.appiconset/BrailleD.png) with ChatGPT Image 2.0.
+See [artwork sources](docs/artwork.md) for the icon and simulator captures.

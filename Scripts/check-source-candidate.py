@@ -1,38 +1,26 @@
 #!/usr/bin/env python3
-"""Check the staged source-only app. This is not a rights clearance."""
+"""Check tracked sources or an unpacked source archive before sharing."""
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
+import plistlib
 import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_DIRS = {"App", "AppTests", "AppUITests", "Debrailler.xcodeproj", "Scripts", "Sources", "Tests", "Vendor"}
-ROOT_FILES = {".gitignore", "LICENSE", "Package.swift", "README.md", "THIRD_PARTY_NOTICES.md"}
-SOURCE_SUFFIXES = {".c", ".cpp", ".ctb", ".cti", ".dic", ".dis", ".h", ".hpp", ".json", ".md",
-                   ".pbxproj", ".py", ".resolved", ".sh", ".swift", ".txt", ".utb", ".uti",
-                   ".xcstrings", ".xcscheme"}
-APP_PRIVACY = Path("App/Resources/PrivacyInfo.xcprivacy")
-ICON_CATALOG = Path("App/Assets.xcassets")
-ICON_SET = ICON_CATALOG / "AppIcon.appiconset"
-ICON_FILES = {
-    ICON_CATALOG / "Contents.json": "0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b",
-    ICON_SET / "Contents.json": "a772f44bf8f30d2a46a51115a8cb1c393c10da02adab8c8e6499432395d8ee33",
-    ICON_SET / "BrailleD.png": "d782f8ba63df661bb56815b53ec2bb0ee4e7ff956fbeed20f797cbc163339316",
-}
-# Only the reviewed icon thumbnail and simulator captures belong in the README.
-README_IMAGES = {
-    Path("docs/images/icon.webp"): "9537c05a251f99c3407ed29cc2a1b43e29083f89f06dabf1d2cc7485e582a439",
-    Path("docs/images/document.webp"): "b766b8af337175d9df41e885e485ffb56abac05563478d52b67fed8ddfaee193",
-    Path("docs/images/sign-review.webp"): "29c2943f4eada6d82b11befc3c8574d7e5b628164b82ab7444522c39160af00c",
-    Path("docs/images/sign-result.webp"): "3394f5fff87e24baac86faf1f34f33f900cca3894730131fc053118c8ef6992f",
-}
 LOCALES = {"en", "de", "ru", "zh-Hans"}
-NATIVE_FILES = {"binding", "dedup", "grid", "lattice", "pitch", "radial", "reader",
-                "registration", "relief", "sparse_rows", "views"}
+PRIVATE_NAMES = {".env", ".local", "data", "datasets", "captures", "private", "weights",
+                 "models", "deriveddata", "xcuserdata", "secrets", "credentials.json"}
+PRIVATE_SUFFIXES = (
+    ".mlmodel", ".mlmodelc", ".mlpackage", ".onnx", ".pt", ".pth", ".safetensors", ".deflate",
+    ".ipa", ".xcarchive", ".xcresult", ".xcuserstate", ".mobileprovision", ".provisionprofile",
+    ".p8", ".p12", ".pfx", ".cer", ".pem", ".key", ".keychain", ".keychain-db",
+)
+ARTWORK = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".pdf", ".tiff", ".heic", ".avif"}
+SIGNING = re.compile(r'\b(?:DEVELOPMENT_TEAM|DevelopmentTeam|PROVISIONING_PROFILE(?:_SPECIFIER)?'
+                     r'|CODE_SIGN_IDENTITY)(?:\[[^\]]+\])?"?\s*=')
 
 
 def require(condition: bool, issue: str) -> None:
@@ -40,76 +28,85 @@ def require(condition: bool, issue: str) -> None:
         raise ValueError(issue)
 
 
-def source_paths() -> list[Path]:
-    if (ROOT / ".git").exists():
-        data = subprocess.run(
-            ["git", "-C", str(ROOT), "ls-files", "-c", "-o", "--exclude-standard", "-z"],
-            check=True, capture_output=True
-        ).stdout
-        return sorted({ROOT / p.decode() for p in data.split(b"\0") if p})
-    return sorted(p for p in ROOT.rglob("*") if p.is_file() or p.is_symlink())
+def source_paths() -> set[Path]:
+    if not (ROOT / ".git").exists():
+        return {p.relative_to(ROOT) for p in ROOT.rglob("*") if p.is_file() or p.is_symlink()}
+
+    # Include force-added ignored files, but leave local captures and build output alone.
+    entries = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=ROOT)
+    paths = set()
+    for entry in entries.decode().split("\0"):
+        if entry:
+            status, name = entry.split("\t", 1)
+            mode, _, stage = status.split()
+            require(mode in {"100644", "100755"} and stage == "0", f"Unsafe index entry: {name!r}")
+            paths.add(Path(name))
+    return paths
 
 
-ASSET_LOOKUP = re.compile(
-    r'\bImage\s*\(\s*(?:\.\w+|["]|decorative\s*:\s*["])'
-    r'|\bColor\s*\(\s*["]'
-    r'|\b(?:UIImage|NSImage|UIColor|NSColor)\s*\(\s*(?:named|resource)\s*:'
-    r'|\b(?:ImageResource|ColorResource)\b'
-)
-
-
-def check_artwork(paths: list[Path], project: str) -> None:
-    # The synchronized App group needs only this icon, with no in-app asset lookups.
-    entries = {p.relative_to(ROOT) for p in (ROOT / ICON_CATALOG).rglob("*")}
-    require(entries == set(ICON_FILES) | {ICON_SET}, "Unexpected or missing app icon catalog entries")
-    for relative, digest in {**ICON_FILES, **README_IMAGES}.items():
-        path = ROOT / relative
-        require(path in paths and path.is_file() and path.resolve() == path,
-                f"Missing or symlinked artwork: {relative}")
-        require(hashlib.sha256(path.read_bytes()).hexdigest() == digest,
-                f"Artwork differs from the reviewed file: {relative}")
-
+def check_sources(paths: set[Path]) -> None:
+    artwork = Path("docs/artwork.md")
     for path in paths:
-        if path.suffix == ".swift":
-            require(not ASSET_LOOKUP.search(path.read_text()),
-                    f"Unexpected asset lookup: {path.relative_to(ROOT)}")
-    setting = "ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;"
-    configs = re.findall(r"buildSettings\s*=\s*\{([^{}]*)\};\s*name = (\w+);", project)
-    wired = [name for block, name in configs
-             if setting in block and "INFOPLIST_KEY_CFBundleDisplayName =" in block]
-    require(sorted(wired) == ["Debug", "Release"] and project.count(setting) == 2,
-            "Expected AppIcon on the Debug and Release app targets only")
-    require(not re.search(r"\.xcassets\b|\bASSETCATALOG_COMPILER_\w+", project.replace(setting, "")),
-            "Unexpected asset catalog reference in Xcode project")
+        file = ROOT / path
+        require(not path.is_absolute() and ".." not in path.parts and "\\" not in str(path)
+                and str(path).isprintable() and file.resolve() == file and file.is_file(),
+                f"Unsafe or missing source: {str(path)!r}")
+        for part in path.parts:
+            name = part.casefold()
+            require(name not in PRIVATE_NAMES and not name.startswith(".env.")
+                    and not name.endswith(PRIVATE_SUFFIXES), f"Private or generated file: {path}")
+
+    require(artwork in paths, "Missing artwork sources")
+    credited = {Path(p) for p in re.findall(r"\]\(\.\./([^)]*)\)", (ROOT / artwork).read_text())}
+    require(credited <= paths, f"Missing artwork links: {credited - paths}")
+    for path in paths:
+        data = (ROOT / path).read_bytes()
+        require(not re.search(rb"-----BEGIN [\w ]*PRIVATE KEY-----", data), f"Private key in {path}")
+        suffix = path.suffix.lower()
+        if suffix in ARTWORK:
+            require(bool(data) and path in credited, f"Document the source of {path} in {artwork}")
+            if suffix == ".png":
+                require(data.startswith(b"\x89PNG\r\n\x1a\n"), f"Invalid PNG: {path}")
+            if suffix == ".webp":
+                require(data.startswith(b"RIFF") and data[8:12] == b"WEBP", f"Invalid WebP: {path}")
+            continue
+        require(b"\0" not in data, f"Unexpected binary file: {path}")
+        try:
+            text = data.decode()
+        except UnicodeDecodeError:
+            raise ValueError(f"Unexpected binary file: {path}") from None
+        if suffix in {".pbxproj", ".xcconfig", ".xcscheme"}:
+            require(not SIGNING.search(text), f"Local signing settings in {path}")
+            require(not re.search(r"/(?:Users|home|Volumes)/|\$\(SRCROOT\)/\.\./\.\./core", text),
+                    f"Local or research path in {path}")
 
 
 def run() -> None:
     paths = source_paths()
-    for path in paths:
-        relative = path.relative_to(ROOT)
-        require(not path.is_symlink(), f"Unexpected symlink: {relative}")
-        if relative in ICON_FILES or relative in README_IMAGES:
-            continue
-        require(not any(part.lower().endswith(".xcassets") for part in relative.parts),
-                f"Unexpected catalog entry: {relative}")
-        if len(relative.parts) == 1:
-            require(relative.name in ROOT_FILES, f"Unexpected root file: {relative}")
-        elif relative != APP_PRIVACY:
-            require(relative.parts[0] in APP_DIRS and path.suffix in SOURCE_SUFFIXES,
-                    f"Unexpected staged asset: {relative}")
-    require((ROOT / APP_PRIVACY).is_file() and ROOT / APP_PRIVACY in paths,
-            f"Missing app privacy manifest: {APP_PRIVACY}")
-    strings = json.loads((ROOT / "App/Resources/Localizable.xcstrings").read_text())["strings"]
+    check_sources(paths)
+
+    def source(name: str) -> str:
+        require(Path(name) in paths, f"Missing tracked file: {name}")
+        return (ROOT / name).read_text()
+
+    privacy = plistlib.loads(source("App/Resources/PrivacyInfo.xcprivacy").encode())
+    require(privacy.get("NSPrivacyTracking") is False and privacy.get("NSPrivacyCollectedDataTypes") == [],
+            "Review changes to the app's privacy disclosures")
+    catalog = Path("App/Assets.xcassets/AppIcon.appiconset")
+    icons = json.loads(source(str(catalog / "Contents.json")))["images"]
+    require(any(icon.get("size") == "1024x1024" and catalog / icon.get("filename", "") in paths
+                for icon in icons), "Missing iOS app icon")
+    strings = json.loads(source("App/Resources/Localizable.xcstrings"))["strings"]
     for key in ("Credits", "Datasets", "Project", "Licenses", "Open-source licenses",
                 "Source code & rebuild instructions", "License text unavailable.",
                 "Chinese Simplified (Pinyin fallback)", "Two-cell Simplified (Pinyin fallback)",
                 "Chinese two-cell Simplified (Pinyin fallback)", "Couldn’t read this page", "Couldn’t read this sign"):
         require(set(strings[key]["localizations"]) == LOCALES, f"Incomplete localization: {key}")
-    scan_ui_tests = (ROOT / "AppUITests/ScanUITests.swift").read_text()
+    scan_ui_tests = source("AppUITests/ScanUITests.swift")
     for key in ("Two-cell Simplified (Pinyin fallback)", "Chinese two-cell Simplified (Pinyin fallback)"):
         russian = strings[key]["localizations"]["ru"]["stringUnit"]["value"]
         require(f'"{russian}"' in scan_ui_tests, f"Russian UI test no longer checks the bundled label: {key}")
-    credits = (ROOT / "App/Flow/CreditsView.swift").read_text()
+    credits = source("App/Flow/CreditsView.swift")
     for url in ("https://github.com/debrailler",
                 "https://github.com/IlyaOvodov/AngelinaDataset",
                 "https://github.com/yeluo1994/DSBI",
@@ -119,33 +116,33 @@ def run() -> None:
     for filename, text in {
         "App/Resources/Debrailler-LICENSE.txt": "MIT License",
         "App/Resources/Models-NOTICES.txt": "OpenMMLab RTMDet-s",
+        "App/Resources/Rust-NOTICES.txt": "UNICODE LICENSE V3",
         "App/Resources/OpenCV-LICENSE.txt": "Apache License",
         "App/Resources/OpenCV-NOTICES.txt": "The name of Intel Corporation may not be used to endorse or promote products",
         "Sources/BrailleTranslation/Resources/Liblouis-LICENSE.txt": "GNU LESSER GENERAL PUBLIC LICENSE",
         "Sources/BrailleTranslation/Resources/Jieba-LICENSE.txt": "Copyright (c) 2013 Sun Junyi",
         "Sources/BrailleTranslation/Resources/Liblouis-NOTICES.txt": "The BRLTTY Team",
     }.items():
-        require(text in (ROOT / filename).read_text(), f"Missing bundled notice: {filename}")
-    project = (ROOT / "Debrailler.xcodeproj/project.pbxproj").read_text()
-    check_artwork(paths, project)
+        require(text in source(filename), f"Missing bundled notice: {filename}")
+    project = source("Debrailler.xcodeproj/project.pbxproj")
+    require('ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;' in project, "App icon is not wired")
     require('relativePath = "../debrailler-core";' in project and "productName = DebraillerInference;" in project,
             "Sibling Core package is not wired")
-    require("$(SRCROOT)/../../core" not in project and not re.search(r"DEVELOPMENT_TEAM\s*=", project),
-            "Research path or signing team leaked into project")
-    wrappers = {p.stem: p for p in (ROOT / "App/Recognition/PrintedInterpoint").glob("*.cpp")}
-    require(set(wrappers) == NATIVE_FILES, "Unexpected native wrapper membership")
-    for name, path in wrappers.items():
-        lines = [line for line in path.read_text().splitlines() if not line.startswith("//")]
+    wrappers = [path for path in paths if path.match("App/Recognition/PrintedInterpoint/*.cpp")]
+    require(bool(wrappers), "No native wrappers found")
+    for path in wrappers:
+        name = path.stem
+        lines = [line for line in source(str(path)).splitlines() if not line.startswith("//")]
         require(lines == [f"#include <printed/{name}.cpp>"], f"Copied native implementation: {name}")
-    samples = (ROOT / "Tests/BrailleTranslationTests/BrailleTranslationTests.swift").read_text()
+    samples = source("Tests/BrailleTranslationTests/BrailleTranslationTests.swift")
     require(not any(marker in samples for marker in ("SVNGCB1", "Shu Ting", "SYF+", "OPD+1", "DSBI")),
             "Retired dataset passages reappeared in app tests")
-    print(f"Checked {len(paths)} source files, exact notice markers, localizations and sibling Core linkage.")
+    print(f"Checked {len(paths)} files, artwork sources, bundled notices, localizations and Core linkage.")
 
 
 if __name__ == "__main__":
     try:
         run()
-    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+    except (ValueError, KeyError, OSError, plistlib.InvalidFileException, subprocess.SubprocessError) as error:
         print(f"error: {error}", file=sys.stderr)
         raise SystemExit(1)

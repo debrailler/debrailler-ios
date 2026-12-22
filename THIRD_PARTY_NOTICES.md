@@ -8,7 +8,7 @@ Debrailler for iOS uses the [MIT license](LICENSE). Open **Settings → Credits 
 | Vision models | [OpenMMLab RTMDet and timm MobileNetV4](App/Resources/Models-NOTICES.txt) · [Apache license](App/Resources/OpenCV-LICENSE.txt) |
 | Liblouis and Braille tables | [Notices](Sources/BrailleTranslation/Resources/Liblouis-NOTICES.txt) · [LGPL-2.1-or-later](Sources/BrailleTranslation/Resources/Liblouis-LICENSE.txt) · [Exact source, changes and relinking instructions](Vendor/Liblouis/README.md) |
 | OpenCV and opencv-spm | [KleidiCV, zlib, SoftFloat, fdlibm and legacy OpenCV notices](App/Resources/OpenCV-NOTICES.txt) · [Apache license](App/Resources/OpenCV-LICENSE.txt) |
-| Rust runtime and crates | [Rust, dependencies and Unicode data](App/Resources/Rust-NOTICES.txt) |
+| Rust runtime and crates | [Rust and Unicode summary](App/Resources/Rust-NOTICES.txt) · [Full original notices](README.md#verification) in the app’s `Rust-Licenses.zip` |
 | Optional Chinese lexicon | [Jieba · Sun Junyi · MIT](Sources/BrailleTranslation/Resources/Jieba-LICENSE.txt), shown when the lexicon is bundled |
 
 ## Training credits

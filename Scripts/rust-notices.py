@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Format the locked Core notices for the app's offline Credits screen."""
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COLLECTOR = ROOT.parent / "debrailler-core/Scripts/rust_notices.py"
+CORE = Path(os.environ.get("DEBRAILLER_CORE_ROOT", ROOT.parent / "debrailler-core"))
+COLLECTOR = CORE / "Scripts/rust_notices.py"
 BUNDLE = ROOT / "App/Resources/Rust-NOTICES.txt"
 
 
@@ -62,22 +65,58 @@ Copyright (c) 2016-2018 The gimli Developers
                      (stdlib / "licenses/Unicode-3.0.txt").read_bytes()])
 
 
+def collect(target):
+    with tempfile.TemporaryDirectory() as work:
+        output = Path(work) / "notices"
+        result = subprocess.run([sys.executable, "-B", COLLECTOR, "--target", target, "--output", output])
+        if result.returncode:
+            sys.exit(result.returncode)
+        licenses = output / "licenses"
+        files = {file.relative_to(licenses).as_posix(): file.read_bytes()
+                 for file in sorted(licenses.rglob("*")) if file.is_file()}
+        return format_notices(licenses), files
+
+
+def archive_notices(destination):
+    # Match Core's decoder targets. A universal simulator build must cover both slices.
+    targets = {("iphoneos", "arm64"): "aarch64-apple-ios",
+               ("iphonesimulator", "arm64"): "aarch64-apple-ios-sim",
+               ("iphonesimulator", "x86_64"): "x86_64-apple-ios"}
+    files = {}
+    for arch in os.environ["ARCHS"].split():
+        target = targets[os.environ["PLATFORM_NAME"], arch]
+        summary, notices = collect(target)
+        if summary != BUNDLE.read_bytes():
+            sys.exit("Review the Rust notice summary before building. Run Scripts/rust-notices.py to compare.")
+        if files and files != notices:
+            sys.exit("Review differences in the Rust notices across simulator architectures")
+        files = notices
+    if not files:
+        sys.exit("No Rust notices collected")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as work:
+        output = Path(work) / destination.name
+        with zipfile.ZipFile(output, "w") as archive:
+            for name, data in files.items():
+                archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
+        output.replace(destination)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Compare with the bundled copy instead of printing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Compare the device summary with the bundled copy")
+    mode.add_argument("--archive", type=Path, help="Package all original notices for the Xcode build")
     args = parser.parse_args()
     if not COLLECTOR.is_file():
         sys.exit("Use a sibling debrailler-core checkout containing Scripts/rust_notices.py")
-    with tempfile.TemporaryDirectory() as work:
-        output = Path(work) / "notices"
-        result = subprocess.run([sys.executable, "-B", COLLECTOR, "--target", "aarch64-apple-ios",
-                                 "--output", output])
-        if result.returncode:
-            sys.exit(result.returncode)
-        text = format_notices(output / "licenses")
-    if args.check:
-        if BUNDLE.read_bytes() != text:
-            sys.exit("Rust notices differ. Run without --check and review the diff before replacing the bundle.")
-        print("The bundled Rust notices match Core's generated iOS notices.")
+    if args.archive:
+        archive_notices(args.archive)
     else:
-        sys.stdout.buffer.write(text)
+        text, _ = collect("aarch64-apple-ios")
+        if args.check:
+            if BUNDLE.read_bytes() != text:
+                sys.exit("Rust notices differ. Run without --check and review the diff before replacing the bundle.")
+            print("The bundled Rust summary matches Core's generated iOS notices.")
+        else:
+            sys.stdout.buffer.write(text)

@@ -3473,6 +3473,34 @@
         }
       }
     },
+    "Share full Rust notices (ZIP)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständige Rust-Lizenzhinweise teilen (ZIP)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share full Rust notices (ZIP)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться полным текстом лицензий Rust (ZIP)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享完整的 Rust 许可声明 (ZIP)"
+          }
+        }
+      }
+    },
     "Share text": {
       "localizations": {
         "de": {

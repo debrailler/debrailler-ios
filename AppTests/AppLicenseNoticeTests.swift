@@ -33,6 +33,8 @@ final class AppLicenseNoticeTests: XCTestCase {
             XCTAssertTrue(models.contains(marker), marker)
         }
 
+        let archive = try XCTUnwrap(Bundle.main.url(forResource: "Rust-Licenses", withExtension: "zip"))
+        XCTAssertTrue(try Data(contentsOf: archive).starts(with: [0x50, 0x4b, 0x03, 0x04]))
         let rust = try XCTUnwrap(AppLicenseNotice.rust.licenseText())
         XCTAssertTrue(rust.contains("Copyright (c) 2016-2018 The gimli Developers"))
         XCTAssertFalse(rust.contains("available under OpenCV"))

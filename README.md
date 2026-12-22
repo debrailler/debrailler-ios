@@ -36,7 +36,7 @@ Debrailler uses FP16 Core ML models optimized for the Apple Neural Engine, the C
 
 ## Build for Simulator
 
-Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Run the commands below from `debrailler-ios`.
+Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Use [the tested Core revision](https://github.com/debrailler/debrailler-core/tree/ba7d4b36d1a8f3eb851c192b655d69c7d81d5bce) or a compatible checkout with `Scripts/rust_notices.py`. Run the commands below from `debrailler-ios`.
 
 ```text
 projects/
@@ -94,13 +94,13 @@ python3 ../debrailler-core/Scripts/check-app-contract.py Sources/PageRectificati
 
 The source check examines Git-tracked files, including staged additions. It checks for private data, signing material and unsafe paths. Document new artwork in [artwork sources](docs/artwork.md) and review the images for personal information.
 
-Before distribution or after a Rust dependency update, compare the bundled [Rust notices](App/Resources/Rust-NOTICES.txt) with the output from [Core’s collector](https://github.com/debrailler/debrailler-core/blob/c7d07da052638ba4cd4f76f232bb9883764ade48/Scripts/rust_notices.py).
+Xcode runs Core’s notice collector for each Rust target and bundles the full original files as `Rust-Licenses.zip`. Open **Settings → Credits → Open-source licenses → Rust** to read the summary or save the ZIP offline. To check the [summary](App/Resources/Rust-NOTICES.txt) separately, run
 
 ```sh
 RUSTUP_TOOLCHAIN=1.94.1 python3 Scripts/rust-notices.py --check
 ```
 
-Omit `--check` to print the proposed text for review. The script keeps a single copy of identical MIT terms and includes the separate memchr and Unicode texts. The app always reads its local copy.
+Omit `--check` to print the proposed summary for review. With the locked dependencies cached, set `CARGO_NET_OFFLINE=true` for offline builds and checks.
 
 The Linux decoder test requires C++17, Rust, and the OpenCV 5 development headers.
 

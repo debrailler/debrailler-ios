@@ -47,6 +47,7 @@ projects/
 On macOS, install Xcode 16 or later with the iOS 17 SDK or newer, Python 3.9+, and stable Rust 1.94.1. Xcode resolves the pinned `opencv-spm` package for OpenCV 5.0.0 automatically.
 
 ```sh
+export RUSTUP_TOOLCHAIN=1.94.1
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
 ```
 
@@ -92,6 +93,14 @@ python3 ../debrailler-core/Scripts/check-app-contract.py Sources/PageRectificati
 ```
 
 The source check examines Git-tracked files, including staged additions. It checks for private data, signing material and unsafe paths. Document new artwork in [artwork sources](docs/artwork.md) and review the images for personal information.
+
+Before distribution or after a Rust dependency update, compare the bundled [Rust notices](App/Resources/Rust-NOTICES.txt) with the output from [Core’s collector](https://github.com/debrailler/debrailler-core/blob/c7d07da052638ba4cd4f76f232bb9883764ade48/Scripts/rust_notices.py).
+
+```sh
+RUSTUP_TOOLCHAIN=1.94.1 python3 Scripts/rust-notices.py --check
+```
+
+Omit `--check` to print the proposed text for review. The script keeps a single copy of identical MIT terms and includes the separate memchr and Unicode texts. The app always reads its local copy.
 
 The Linux decoder test requires C++17, Rust, and the OpenCV 5 development headers.
 

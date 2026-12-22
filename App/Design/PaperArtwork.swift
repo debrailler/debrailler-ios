@@ -1,222 +1,210 @@
 import SwiftUI
 
-/// Fixed editorial artwork. The layout scales as a unit and instructional text lives in the view.
+/// The website's guide uses a 344 × 212 drawing area. Keep all details, including
+/// the outlined letters, in that coordinate space. Instructions live in the views.
 struct PaperArtwork: View {
     enum Subject { case cover, lighting, framing, sign, translation }
     let subject: Subject
 
-    private let board = Paper.color(0x2B4057)
-    private let field = Paper.color(0xDFE4EB)
-    private let ivory = Paper.color(0xF5EBD6)
-    private let backing = Paper.color(0xADB8C7)
-    private let ink = Paper.accentOnLight
+    @Environment(\.colorScheme) private var colorScheme
+    private var dark: Bool { colorScheme == .dark }
+    private let ink = Paper.color(0x314E6A)
 
     var body: some View {
-        GeometryReader { geometry in
-            let scale = min(geometry.size.width / 344, geometry.size.height / 204)
-            ZStack {
-                (subject == .cover || subject == .sign ? board : field)
-                ZStack {
-                    switch subject {
-                    case .cover: cover
-                    case .lighting: lighting
-                    case .framing: framing
-                    case .sign: sign
-                    case .translation: translation
-                    }
-                }
-                .frame(width: 344, height: 204)
-                .overlay { fibers }
-                .scaleEffect(scale)
+        Canvas { context, size in
+            context.scaleBy(x: size.width / 344, y: size.height / 212)
+            switch subject {
+            case .cover: cover(in: context)
+            case .lighting: lighting(in: context)
+            case .framing: framing(in: context)
+            case .sign: sign(in: context)
+            case .translation: translation(in: context)
             }
-            .clipped()
+            context.fill(Self.grain, with: .color(ink.opacity(0.13)))
         }
-        .aspectRatio(subject == .cover || subject == .sign ? 1.67 : 1.48, contentMode: .fit)
+        .aspectRatio(344.0 / 212, contentMode: .fit)
+        .background(background)
         .clipShape(.rect(cornerRadius: Paper.panelRadius))
         .accessibilityHidden(true)
     }
 
-    private var cover: some View {
-        ZStack {
-            sheet(width: 129, height: 153, color: backing)
-                .rotationEffect(.degrees(13))
-                .offset(x: 14, y: 6)
-            braillePage(width: 139, height: 163)
-                .rotationEffect(.degrees(-10))
-                .offset(x: -10, y: -3)
+    private var background: LinearGradient {
+        let board = subject == .cover || subject == .sign
+        let colors: [UInt32]
+        if board {
+            colors = dark ? [0x324A63, 0x182A3E] : [0x3F5872, 0x23384F]
+        } else {
+            colors = dark ? [0x526B80, 0x2B3F56] : [0xE8EEF1, 0xCED9E4]
         }
+        return LinearGradient(colors: colors.map(Paper.color), startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
-    private var lighting: some View {
-        ZStack {
-            Path { path in
-                path.move(to: CGPoint(x: 123, y: 24))
-                path.addLine(to: CGPoint(x: 221, y: 24))
-                path.addLine(to: CGPoint(x: 273, y: 180))
-                path.addLine(to: CGPoint(x: 71, y: 180))
-                path.closeSubpath()
-            }
-            .fill(.linearGradient(colors: [ivory, ivory.opacity(0.12)], startPoint: .top, endPoint: .bottom))
-            sheet(width: 149, height: 126, color: backing)
-                .rotationEffect(.degrees(-7))
-                .position(x: 169, y: 118)
-            braillePage(width: 138, height: 125)
-                .position(x: 173, y: 112)
-            Image(systemName: "sun.max")
-                .font(.system(size: 21, weight: .medium))
-                .foregroundStyle(ink)
-                .position(x: 172, y: 19)
-            guide(width: 54, height: 21, color: ink.opacity(0.8))
-                .rotationEffect(.degrees(180))
-                .position(x: 172, y: 43)
+    private func cover(in context: GraphicsContext) {
+        var back = context
+        back.translateBy(x: 186, y: 112)
+        back.rotate(by: .degrees(13))
+        sheet(in: back, rect: CGRect(x: -65, y: -76, width: 130, height: 152), color: Paper.color(0xA2B3C7))
+        page(in: context, x: 162, y: 103, scaleX: 0.97, scaleY: 1.13, angle: -10)
+    }
+
+    private func lighting(in context: GraphicsContext) {
+        let light = Paper.color(0xFFF8CE)
+        let beam = line([(137, 14), (207, 14), (302, 212), (42, 212)])
+        context.fill(beam, with: .linearGradient(Gradient(colors: [light.opacity(dark ? 0.3 : 1), light.opacity(0.06)]),
+                                                 startPoint: CGPoint(x: 172, y: 14), endPoint: CGPoint(x: 172, y: 212)))
+        var back = context
+        back.translateBy(x: 167, y: 121)
+        back.rotate(by: .degrees(-8))
+        sheet(in: back, rect: CGRect(x: -75, y: -65, width: 150, height: 130), color: Paper.color(0xA2B3C7))
+        page(in: context, x: 172, y: 114.8, scaleX: 1, scaleY: 0.9)
+
+        let sun = Path(ellipseIn: CGRect(x: 164, y: 15, width: 16, height: 16))
+        let outline = dark ? Paper.color(0xFFF6D8) : ink
+        context.fill(sun, with: .color(Paper.color(0xF6D88F)))
+        stroke(sun, in: context, color: outline)
+        for index in 0..<8 {
+            var ray = context
+            ray.translateBy(x: 172, y: 23)
+            ray.rotate(by: .degrees(Double(index) * 45))
+            stroke(line([(0, -17), (0, -13)]), in: ray, color: outline)
         }
+        stroke(line([(140, 55), (140, 43), (152, 43)]), in: context, color: outline)
+        stroke(line([(192, 43), (204, 43), (204, 55)]), in: context, color: outline)
     }
 
-    private var framing: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 23)
-                .fill(board)
-                .frame(width: 186, height: 160)
-                .rotationEffect(.degrees(-6))
-                .offset(x: -8, y: 10)
-            RoundedRectangle(cornerRadius: 23)
-                .fill(ink)
-                .frame(width: 186, height: 160)
-            braillePage(width: 92, height: 112)
-            guide(width: 122, height: 132, color: ivory)
-            Capsule()
-                .fill(ivory.opacity(0.6))
-                .frame(width: 25, height: 2)
-                .offset(y: 73)
+    private func framing(in context: GraphicsContext) {
+        var back = context
+        back.translateBy(x: 163, y: 113)
+        back.rotate(by: .degrees(-7))
+        sheet(in: back, rect: CGRect(x: -96, y: -83, width: 192, height: 166),
+              radius: 24, color: Paper.color(dark ? 0x172636 : 0x23384F))
+        let phone = CGRect(x: 76, y: 22, width: 192, height: 166)
+        let viewfinder = Path(roundedRect: phone, cornerRadius: 24)
+        context.fill(viewfinder, with: .color(Paper.color(0x3C5876)))
+        if dark {
+            stroke(viewfinder, in: context, color: Paper.color(0xADB8C7).opacity(0.65), width: 1)
         }
-    }
-
-    private var sign: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 9)
-                .fill(backing)
-                .frame(width: 247, height: 118)
-                .offset(x: 2, y: 5)
-            RoundedRectangle(cornerRadius: 9)
-                .fill(ivory)
-                .frame(width: 247, height: 118)
-                .overlay {
-                    Canvas { context, size in
-                        let pinSize = CGSize(width: 5, height: 5)
-                        for x in [CGFloat(12), size.width - 17] {
-                            let pin = CGRect(origin: CGPoint(x: x, y: 12), size: pinSize)
-                            context.fill(Path(ellipseIn: pin), with: .color(backing))
-                        }
-                        for (column, scalar) in "⠑⠭⠊⠞".unicodeScalars.enumerated() {
-                            drawCell(scalar.value - 0x2800, at: CGPoint(x: 104 + column * 28, y: 54),
-                                     step: 8, diameter: 5.5, filled: ink, in: context)
-                        }
-                    }
-                }
-                .overlay(alignment: .leading) {
-                    Image(systemName: "door.left.hand.open")
-                        .font(.system(size: 40, weight: .regular))
-                        .foregroundStyle(ink)
-                        .padding(.leading, 30)
-                }
-                .shadow(color: .black.opacity(0.20), radius: 3, y: 2)
-        }
-    }
-
-    private var translation: some View {
-        ZStack {
-            braillePage(width: 106, height: 132)
-                .rotationEffect(.degrees(-9))
-                .position(x: 108, y: 105)
-            sheet(width: 108, height: 132, color: ivory)
-                .overlay(alignment: .topLeading) {
-                    VStack(alignment: .leading, spacing: 9) {
-                        Text(verbatim: "Aa")
-                            .font(.custom("Georgia", size: 33, relativeTo: .title))
-                        Capsule().frame(width: 63, height: 1)
-                        Capsule().frame(width: 53, height: 1)
-                        Capsule().frame(width: 61, height: 1)
-                        Capsule().frame(width: 37, height: 1)
-                    }
-                    .foregroundStyle(ink)
-                    .padding(13)
-                }
-                .rotationEffect(.degrees(9))
-                .position(x: 236, y: 105)
-            Image(systemName: "arrow.right")
-                .font(.system(size: 15, weight: .semibold))
-                .frame(width: 36, height: 36)
-                .foregroundStyle(ivory)
-                .background(board, in: Circle())
-                .position(x: 172, y: 106)
-        }
-    }
-
-    private func sheet(width: CGFloat, height: CGFloat, color: Color) -> some View {
-        RoundedRectangle(cornerRadius: 3)
-            .fill(color)
-            .frame(width: width, height: height)
-            .shadow(color: .black.opacity(0.22), radius: 5, x: 2, y: 4)
-    }
-
-    private func braillePage(width: CGFloat, height: CGFloat) -> some View {
-        sheet(width: width, height: height, color: ivory)
-            .overlay {
-                Canvas { context, size in
-                    let lines = ["⠃⠗⠁⠊⠇⠇⠑", "⠁⠀⠏⠁⠛⠑", "⠞⠕⠀⠗⠑⠁⠙", "⠞⠕⠙⠁⠽"]
-                    let step = size.width / 36
-                    let advance = step * 3.4
-                    for (row, line) in lines.enumerated() {
-                        for (column, scalar) in line.unicodeScalars.enumerated() {
-                            let point = CGPoint(x: size.width * 0.18 + CGFloat(column) * advance,
-                                                y: size.height * 0.20 + CGFloat(row) * size.height * 0.18)
-                            drawCell(scalar.value - 0x2800, at: point, step: step, diameter: step * 0.68,
-                                     filled: ink.opacity(0.83), in: context)
-                        }
-                    }
-                }
-            }
-    }
-
-    private func drawCell(_ mask: UInt32, at origin: CGPoint, step: CGFloat, diameter: CGFloat,
-                          filled: Color, in context: GraphicsContext) {
-        for column in 0..<2 {
-            for row in 0..<3 {
-                let dot = CGRect(x: origin.x + CGFloat(column) * step, y: origin.y + CGFloat(row) * step,
-                                 width: diameter, height: diameter)
-                if mask & (1 << (column * 3 + row)) != 0 {
-                    context.fill(Path(ellipseIn: dot.offsetBy(dx: 0.5, dy: 0.8)), with: .color(.black.opacity(0.22)))
-                    context.fill(Path(ellipseIn: dot), with: .color(filled))
-                }
+        page(in: context, x: 171.96, y: 103.88, scaleX: 0.68, scaleY: 0.79)
+        for x in [CGFloat(108), 236] {
+            for y in [CGFloat(36), 171] {
+                let corner = line([(x, y + (y == 36 ? 18 : -18)), (x, y), (x + (x == 108 ? 18 : -18), y)])
+                stroke(corner, in: context, color: Paper.color(0xFFFAE8))
             }
         }
+        stroke(line([(160, 180), (184, 180)]), in: context, color: Paper.color(0xADB8C7))
     }
 
-    private func guide(width: CGFloat, height: CGFloat, color: Color) -> some View {
-        Canvas { context, size in
-            var outline = Path()
-            let length = min(13, size.height * 0.36)
-            for x in [0.0, size.width] {
-                for y in [0.0, size.height] {
-                    outline.move(to: CGPoint(x: x, y: y + (y == 0 ? length : -length)))
-                    outline.addLine(to: CGPoint(x: x, y: y))
-                    outline.addLine(to: CGPoint(x: x + (x == 0 ? length : -length), y: y))
-                }
-            }
-            context.stroke(outline, with: .color(color), style: .init(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+    private func sign(in context: GraphicsContext) {
+        let hardware = Paper.color(0xA1B2C5)
+        let plate = CGRect(x: 44, y: 45, width: 256, height: 122)
+        sheet(in: context, rect: plate.offsetBy(dx: 2, dy: 5), radius: 10, color: hardware)
+        sheet(in: context, rect: plate, radius: 10, shadow: false)
+        for x in [CGFloat(60), 284] {
+            context.fill(Path(ellipseIn: CGRect(x: x - 3.3, y: 56.7, width: 6.6, height: 6.6)), with: .color(hardware))
         }
-        .frame(width: width, height: height)
+        let frame = Path(CGRect(x: 83, y: 80, width: 39, height: 52))
+        context.fill(frame, with: .color(Paper.color(0xB1C4CE)))
+        stroke(frame, in: context, color: ink, width: 4)
+        let door = line([(83, 80), (108, 73), (108, 139), (83, 132), (83, 80)])
+        context.fill(door, with: .color(ink))
+        stroke(door, in: context, color: ink)
+        let knob = CGRect(x: 98.4, y: 103.4, width: 5.2, height: 5.2)
+        context.fill(Path(ellipseIn: knob), with: .color(Paper.color(0xFFF6E3)))
+        context.fill(dots("⠑⠭⠊⠞", x: 161, y: 96, step: 10, advance: 28, radius: 3.25), with: .color(ink))
     }
 
-    private var fibers: some View {
-        Canvas { context, size in
-            var flecks = Path()
-            for index in 0..<850 {
-                let x = CGFloat((index * 769) % 1031) / 1031 * size.width
-                let y = CGFloat((index * index * 13 + index * 312) % 1193) / 1193 * size.height
-                flecks.addEllipse(in: CGRect(x: x, y: y, width: 0.9, height: 0.55))
-            }
-            context.fill(flecks, with: .color((subject == .cover || subject == .sign ? ivory : ink).opacity(0.19)))
+    private func translation(in context: GraphicsContext) {
+        page(in: context, x: 105, y: 106, scaleX: 0.76, scaleY: 0.93, angle: -10)
+        var printPage = context
+        printPage.translateBy(x: 239, y: 106)
+        printPage.rotate(by: .degrees(10))
+        sheet(in: printPage, rect: CGRect(x: -55, y: -67, width: 110, height: 134))
+
+        var letters = line([(-36, -18), (-25, -46), (-14, -18)])
+        letters.addPath(line([(-32, -28), (-18, -28)]))
+        letters.addPath(line([(-40, -18), (-31, -18)]))
+        letters.addPath(line([(-19, -18), (-10, -18)]))
+        letters.move(to: CGPoint(x: -3, y: -32))
+        letters.addCurve(to: CGPoint(x: 9, y: -32), control1: CGPoint(x: -3, y: -38), control2: CGPoint(x: 9, y: -39))
+        letters.addLine(to: CGPoint(x: 9, y: -19))
+        letters.addQuadCurve(to: CGPoint(x: 13, y: -19), control: CGPoint(x: 9, y: -16))
+        letters.move(to: CGPoint(x: 9, y: -30))
+        letters.addCurve(to: CGPoint(x: 9, y: -23), control1: CGPoint(x: -18, y: -26), control2: CGPoint(x: -2, y: -10))
+        stroke(letters, in: printPage, color: ink, width: 2.6)
+        for (index, width) in [CGFloat(69), 54, 65, 38].enumerated() {
+            let y = CGFloat(index * 13 - 3)
+            stroke(line([(-37, y), (width - 37, y)]), in: printPage, color: ink.opacity(0.76), width: 2)
+        }
+
+        let button = Path(ellipseIn: CGRect(x: 151, y: 85, width: 42, height: 42))
+        context.fill(button, with: .color(Paper.color(0x2B4057)))
+        var arrow = line([(162, 106), (182, 106)])
+        arrow.addPath(line([(174, 98), (182, 106), (174, 114)]))
+        stroke(arrow, in: context, color: Paper.color(0xFFF8E8), width: 3.2)
+    }
+
+    private func sheet(in context: GraphicsContext, rect: CGRect, radius: CGFloat = 3,
+                       color: Color? = nil, shadow: Bool = true) {
+        var layer = context
+        if shadow {
+            let shade = Paper.color(0x172F49).opacity(dark ? 0.48 : 0.24)
+            layer.addFilter(.shadow(color: shade, radius: 4, x: 2, y: 5))
+        }
+        let path = Path(roundedRect: rect, cornerRadius: radius)
+        if let color {
+            layer.fill(path, with: .color(color))
+        } else {
+            let paper = [Paper.color(dark ? 0xF5E7CF : 0xFFF7E5), Paper.color(dark ? 0xD9C9AC : 0xF3E5C9)]
+            let end = CGPoint(x: rect.minX + rect.width * 0.45, y: rect.maxY)
+            layer.fill(path, with: .linearGradient(Gradient(colors: paper), startPoint: rect.origin, endPoint: end))
         }
     }
+
+    private func page(in context: GraphicsContext, x: CGFloat, y: CGFloat,
+                      scaleX: CGFloat, scaleY: CGFloat, angle: Double = 0) {
+        var page = context
+        page.translateBy(x: x, y: y)
+        page.rotate(by: .degrees(angle))
+        page.scaleBy(x: scaleX, y: scaleY)
+        page.translateBy(x: -72, y: -72)
+        sheet(in: page, rect: CGRect(x: 0, y: 0, width: 144, height: 144))
+        let lines = ["⠃⠗⠁⠊⠇⠇⠑", "⠁⠀⠏⠁⠛⠑", "⠞⠕⠀⠗⠑⠁⠙", "⠞⠕⠙⠁⠽"]
+        for (index, line) in lines.enumerated() {
+            let cells = dots(line, x: 24, y: CGFloat(28 + index * 25), step: 5, advance: 15, radius: 1.6)
+            page.fill(cells, with: .color(Paper.color(0x334E68)))
+        }
+    }
+
+    private func dots(_ text: String, x: CGFloat, y: CGFloat, step: CGFloat, advance: CGFloat, radius: CGFloat) -> Path {
+        var path = Path()
+        for (index, cell) in text.unicodeScalars.enumerated() {
+            let mask = cell.value - 0x2800
+            for bit in 0..<6 where mask & (1 << bit) != 0 {
+                let cx = x + CGFloat(index) * advance + CGFloat(bit / 3) * step
+                let cy = y + CGFloat(bit % 3) * step
+                path.addEllipse(in: CGRect(x: cx - radius, y: cy - radius, width: radius * 2, height: radius * 2))
+            }
+        }
+        return path
+    }
+
+    private func line(_ points: [(CGFloat, CGFloat)]) -> Path {
+        var path = Path()
+        path.addLines(points.map { CGPoint(x: $0.0, y: $0.1) })
+        return path
+    }
+
+    private func stroke(_ path: Path, in context: GraphicsContext, color: Color, width: CGFloat = 3) {
+        context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+    }
+
+    private static let grain: Path = {
+        var path = Path()
+        for index in 0..<850 {
+            let x = CGFloat((index * 769) % 1031) / 1031 * 344
+            let y = CGFloat((index * index * 13 + index * 312) % 1193) / 1193 * 212
+            path.addEllipse(in: CGRect(x: x, y: y, width: 0.9, height: 0.55))
+        }
+        return path
+    }()
 }

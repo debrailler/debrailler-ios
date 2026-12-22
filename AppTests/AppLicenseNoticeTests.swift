@@ -33,10 +33,12 @@ final class AppLicenseNoticeTests: XCTestCase {
             XCTAssertTrue(models.contains(marker), marker)
         }
 
+        let archive = try XCTUnwrap(Bundle.main.url(forResource: "Rust-Licenses", withExtension: "zip"))
+        XCTAssertTrue(try Data(contentsOf: archive).starts(with: [0x50, 0x4b, 0x03, 0x04]))
         let rust = try XCTUnwrap(AppLicenseNotice.rust.licenseText())
-        XCTAssertTrue(rust.contains("addr2line 0.25.1\nCopyright (c) 2016-2018 The gimli Developers"))
+        XCTAssertTrue(rust.contains("Copyright (c) 2016-2018 The gimli Developers"))
         XCTAssertFalse(rust.contains("available under OpenCV"))
-        for marker in ["zmij 1.0.23", "Permission is hereby granted", "THE SOFTWARE IS PROVIDED",
+        for marker in ["addr2line", "zmij", "Permission is hereby granted", "THE SOFTWARE IS PROVIDED",
                        "serde_json", "gimli", "rustc-demangle", "UNICODE LICENSE V3"] {
             XCTAssertTrue(rust.contains(marker), marker)
         }

@@ -34,6 +34,7 @@ final class ScanUITests: XCTestCase {
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["Scan with camera"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["Check your translation"].exists)
+        attachScreenshot("04-home")
     }
 
     @MainActor
@@ -304,7 +305,8 @@ final class ScanUITests: XCTestCase {
         app.launch()
         let subjectPicker = app.segmentedControls["scanSubjectPicker"]
         XCTAssertTrue(subjectPicker.waitForExistence(timeout: 5))
-        XCTAssertGreaterThanOrEqual(subjectPicker.frame.height, 50)
+        // XCTest can report a 50-point control as 49.99999999999994 at fractional origins.
+        XCTAssertGreaterThanOrEqual(subjectPicker.frame.height, 50 - 0.001)
         app.buttons["Sign / Packaging"].tap()
         XCTAssertFalse(app.buttons["pageTypePicker"].exists)
         attachScreenshot("sign-home")
@@ -469,15 +471,7 @@ final class ScanUITests: XCTestCase {
         app.launchArguments = ["--ui-test-reset-onboarding", "--ui-test-reset-settings"]
         app.launch()
         XCTAssertTrue(app.staticTexts["Set up the page"].waitForExistence(timeout: 5))
-        attachScreenshot("01-guide-setup")
-        app.buttons["Next"].tap()
-        XCTAssertTrue(app.staticTexts["Frame all four corners"].waitForExistence(timeout: 5))
-        attachScreenshot("02-guide-framing")
-        app.buttons["Next"].tap()
-        XCTAssertTrue(app.staticTexts["Scan a sign or package"].waitForExistence(timeout: 5))
-        app.buttons["Next"].tap()
-        XCTAssertTrue(app.staticTexts["Check your translation"].waitForExistence(timeout: 5))
-        attachScreenshot("03-guide-translation")
+        advanceGuide(in: app)
         app.buttons["Start scanning"].tap()
         XCTAssertTrue(app.buttons["Scan with camera"].waitForExistence(timeout: 5))
         attachScreenshot("04-home")
@@ -564,12 +558,16 @@ final class ScanUITests: XCTestCase {
 
     @MainActor
     private func advanceGuide(in app: XCUIApplication) {
+        attachScreenshot("01-guide-setup")
         app.buttons["Next"].tap()
         XCTAssertTrue(app.staticTexts["Frame all four corners"].waitForExistence(timeout: 5))
+        attachScreenshot("02-guide-framing")
         app.buttons["Next"].tap()
         XCTAssertTrue(app.staticTexts["Scan a sign or package"].waitForExistence(timeout: 5))
+        attachScreenshot("02b-guide-sign")
         app.buttons["Next"].tap()
         XCTAssertTrue(app.staticTexts["Check your translation"].waitForExistence(timeout: 5))
+        attachScreenshot("03-guide-translation")
     }
 
     @MainActor

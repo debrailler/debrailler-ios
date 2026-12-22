@@ -215,6 +215,14 @@ private struct AppLicenseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
+                if notice == .rust, let archive = Bundle.main.url(forResource: "Rust-Licenses", withExtension: "zip") {
+                    ShareLink(item: archive) {
+                        Label("Share full Rust notices (ZIP)", systemImage: "square.and.arrow.up")
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Paper.accent)
+                    .accessibilityIdentifier("rustLicenseArchive")
+                }
                 if let text = notice.licenseText() {
                     Text(verbatim: text)
                         .accessibilityIdentifier("licenseText")

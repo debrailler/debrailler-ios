@@ -17,3 +17,7 @@ if [[ ! -f "$runtime" ]]; then
     exit 1
 fi
 printf '%s\n' "$runtime" > "$DERIVED_FILE_DIR/Availability.LinkFileList"
+
+# Package the same target's complete notices next to the offline Credits summary.
+export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
+/usr/bin/python3 -B "$app_root/Scripts/rust-notices.py" --archive "$SCRIPT_OUTPUT_FILE_2"

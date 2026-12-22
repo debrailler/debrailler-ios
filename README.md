@@ -36,7 +36,7 @@ Debrailler uses FP16 Core ML models optimized for the Apple Neural Engine, the C
 
 ## Build for Simulator
 
-Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Run the commands below from `debrailler-ios`.
+Clone [debrailler-core](https://github.com/debrailler/debrailler-core) beside this repository. Use [the tested Core revision](https://github.com/debrailler/debrailler-core/tree/ba7d4b36d1a8f3eb851c192b655d69c7d81d5bce) or a compatible checkout with `Scripts/rust_notices.py`. Run the commands below from `debrailler-ios`.
 
 ```text
 projects/
@@ -47,6 +47,7 @@ projects/
 On macOS, install Xcode 16 or later with the iOS 17 SDK or newer, Python 3.9+, and stable Rust 1.94.1. Xcode resolves the pinned `opencv-spm` package for OpenCV 5.0.0 automatically.
 
 ```sh
+export RUSTUP_TOOLCHAIN=1.94.1
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
 ```
 
@@ -91,6 +92,16 @@ python3 Scripts/test-stage-models.py
 python3 ../debrailler-core/Scripts/check-app-contract.py Sources/PageRectification/Resources/reader-settings.json
 ```
 
+The source check examines Git-tracked files, including staged additions. It checks for private data, signing material and unsafe paths. Document new artwork in [artwork sources](docs/artwork.md) and review the images for personal information.
+
+Xcode runs Core’s notice collector for each Rust target and bundles the full original files as `Rust-Licenses.zip`. Open **Settings → Credits → Open-source licenses → Rust** to read the summary or save the ZIP offline. To check the [summary](App/Resources/Rust-NOTICES.txt) separately, run
+
+```sh
+RUSTUP_TOOLCHAIN=1.94.1 python3 Scripts/rust-notices.py --check
+```
+
+Omit `--check` to print the proposed summary for review. With the locked dependencies cached, set `CARGO_NET_OFFLINE=true` for offline builds and checks.
+
 The Linux decoder test requires C++17, Rust, and the OpenCV 5 development headers.
 
 ```sh
@@ -109,4 +120,4 @@ The iOS code uses the [MIT License](LICENSE). The four clean-room models use [Ap
 
 See [third-party notices](THIRD_PARTY_NOTICES.md) and [Liblouis rebuild instructions](Vendor/Liblouis/README.md), or open **Settings → Credits → Open-source licenses** in the app.
 
-The project owner created the [app icon](App/Assets.xcassets/AppIcon.appiconset/BrailleD.png) with ChatGPT Image 2.0.
+See [artwork sources](docs/artwork.md) for the icon and simulator captures.

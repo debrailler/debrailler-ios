@@ -241,7 +241,11 @@
 			files = ();
 			inputPaths = ();
 			name = "Build Braille map decoder";
-			outputPaths = ("$(DERIVED_FILE_DIR)/libbraille_ffi.a", "$(DERIVED_FILE_DIR)/Availability.LinkFileList",);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/libbraille_ffi.a",
+				"$(DERIVED_FILE_DIR)/Availability.LinkFileList",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Rust-Licenses.zip",
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = "/bin/sh";
 			shellScript = "\"$SRCROOT/Scripts/build-rust.sh\"";

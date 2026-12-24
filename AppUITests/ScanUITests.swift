@@ -459,6 +459,59 @@ final class ScanUITests: XCTestCase {
         return nil
     }
 
+    // Opt in on a simulator seeded with the chosen example as the newest photo.
+    // This path uses Photos and the bundled models without any reader or camera overrides.
+    @MainActor
+    func testStoreExample() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard let subject = environment["DEBRAILLER_STORE_EXAMPLE"], ["page", "sign"].contains(subject),
+              let expected = environment["DEBRAILLER_STORE_TEXT"], !expected.isEmpty else {
+            throw XCTSkip("Set TEST_RUNNER_DEBRAILLER_STORE_EXAMPLE and TEST_RUNNER_DEBRAILLER_STORE_TEXT.")
+        }
+        continueAfterFailure = false
+        let sign = subject == "sign"
+        let app = XCUIApplication()
+        app.launchArguments = ["-hasSeenScanGuide", "YES", "-appLanguage", "en", "-appTheme", "light",
+                               "-lastScanSubject", sign ? "sign" : "document",
+                               "-defaultPageSide", "single", "-defaultBrailleTable", "englishUncontracted"]
+        app.launch()
+        let picker = app.buttons["Import from Photos"]
+        XCTAssertTrue(picker.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons[sign ? "Sign / Packaging" : "Document / Book Page"].isSelected)
+        attachScreenshot("store-\(subject)-home")
+        picker.tap()
+        let loaded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            Self.firstThumbnail(in: app.debugDescription) != nil
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [loaded], timeout: 30), .completed)
+        let frame = try XCTUnwrap(Self.firstThumbnail(in: app.debugDescription))
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: frame.midX, dy: frame.midY)).tap()
+        let action = app.buttons[sign ? "Translate sign" : "Translate page"]
+        XCTAssertTrue(action.waitForExistence(timeout: 20))
+        if !sign {
+            let detected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"),
+                                                     object: app.buttons["Adjust corners"])
+            XCTAssertEqual(XCTWaiter.wait(for: [detected], timeout: 25), .completed)
+        }
+        attachScreenshot("store-\(subject)-review")
+        action.tap()
+        let translation = app.staticTexts["translatedOutput"]
+        XCTAssertTrue(translation.waitForExistence(timeout: 120))
+        XCTAssertEqual(translation.label, expected.replacingOccurrences(of: "|", with: "\n"))
+        if sign {
+            app.buttons["Raw Braille"].tap()
+            XCTAssertTrue(app.staticTexts["rawOutput"].waitForExistence(timeout: 5))
+        }
+        attachScreenshot("store-\(subject)-result")
+        if !sign {
+            app.buttons["Review this photo again"].tap()
+            app.buttons["Adjust corners"].tap()
+            XCTAssertTrue(app.navigationBars["Adjust corners"].waitForExistence(timeout: 5))
+            attachScreenshot("store-page-corners")
+        }
+    }
+
     @MainActor
     func testProductionScreenshotWalkthrough() throws {
         let environment = ProcessInfo.processInfo.environment

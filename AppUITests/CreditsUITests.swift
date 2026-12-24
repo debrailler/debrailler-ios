@@ -4,9 +4,16 @@ final class CreditsUITests: XCTestCase {
     @MainActor
     func testCreditsReachDatasetLinksAndOfflineNotices() {
         let app = XCUIApplication()
-        app.launchArguments = ["--ui-test-skip-onboarding", "--ui-test-reset-settings", "--ui-test-reader"]
+        app.launchArguments = ["--ui-test-skip-onboarding", "--ui-test-reset-settings"]
         app.launch()
         app.buttons["settingsButton"].tap()
+        for (id, title) in [("privacyPolicyLink", "Privacy Policy"), ("supportLink", "Support")] {
+            let link = app.descendants(matching: .any)[id].firstMatch
+            XCTAssertTrue(link.waitForExistence(timeout: 5))
+            if !link.isHittable { app.swipeUp() }
+            XCTAssertTrue(link.isHittable)
+            XCTAssertEqual(link.label, title)
+        }
         let credits = app.descendants(matching: .any)["creditsRow"].firstMatch
         if !credits.isHittable { app.swipeUp() }
         XCTAssertTrue(credits.waitForExistence(timeout: 5))

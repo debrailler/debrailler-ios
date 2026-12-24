@@ -32,7 +32,7 @@ actor CoreMLHybridRecognizer: BrailleRecognizer {
         }
         model = loaded
         #if DEBUG
-        Logger(subsystem: "org.debrailler.research", category: "recognition")
+        Logger(subsystem: "com.efisher.debrailler", category: "recognition")
             .debug("Loaded hybrid checkpoint \(checkpoint, privacy: .public)")
         #endif
         return loaded

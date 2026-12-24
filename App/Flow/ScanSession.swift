@@ -32,7 +32,7 @@ final class ScanSession: ObservableObject {
     var pageCorners: PageCorners? { editedCorners ?? detectedCorners }
     var isDetectingCorners: Bool { cornerTask != nil }
 
-    private static let signposter = OSSignposter(logHandle: OSLog(subsystem: "org.debrailler.research", category: .pointsOfInterest))
+    private static let signposter = OSSignposter(logHandle: OSLog(subsystem: "com.efisher.debrailler", category: .pointsOfInterest))
     private let documentReader: any BrailleRecognizer
     private let signReader: any BrailleRecognizer
     private var defaultSide: PageSideMode

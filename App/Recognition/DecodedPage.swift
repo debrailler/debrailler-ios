@@ -26,7 +26,7 @@ extension BrailleResult {
             throw RecognitionError.invalidResult
         }
         #if DEBUG
-        Logger(subsystem: "org.debrailler.research", category: "recognition")
+        Logger(subsystem: "com.efisher.debrailler", category: "recognition")
             .debug("Decoded with policy \(page.policy, privacy: .public)")
         #endif
         self.init(text: page.lines.joined(separator: "\n"), width: page.width, height: page.height,

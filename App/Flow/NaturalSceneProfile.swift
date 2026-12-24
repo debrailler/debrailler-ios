@@ -9,8 +9,8 @@ actor NaturalSceneProfile {
     static let shared = NaturalSceneProfile()
     static let argument = "--profile-staged-signs"
 
-    private let log = Logger(subsystem: "org.debrailler.research", category: "sign-profile")
-    private let signposter = OSSignposter(logHandle: OSLog(subsystem: "org.debrailler.research", category: .pointsOfInterest))
+    private let log = Logger(subsystem: "com.efisher.debrailler", category: "sign-profile")
+    private let signposter = OSSignposter(logHandle: OSLog(subsystem: "com.efisher.debrailler", category: .pointsOfInterest))
     private var started = false
 
     private struct Sample: Encodable {

@@ -318,8 +318,8 @@
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = "0.1";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.uitests";
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.efisher.debrailler.uitests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_TARGET_NAME = "Debrailler";
 			};
@@ -331,8 +331,8 @@
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = "0.1";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.uitests";
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.efisher.debrailler.uitests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_TARGET_NAME = "Debrailler";
 			};
@@ -368,6 +368,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_FILE = "Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Debrailler";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Debrailler uses the rear camera to read Braille on pages, signs, and packaging.";
@@ -375,10 +376,10 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = "0.1";
+				MARKETING_VERSION = "1.0";
 				OTHER_LDFLAGS = "$(inherited) -filelist \"$(DERIVED_FILE_DIR)/Availability.LinkFileList\" \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
 				PACKAGE_SKIP_AUTO_EMBEDDING_STATIC_BINARY_FRAMEWORKS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.efisher.debrailler";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -389,6 +390,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_FILE = "Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Debrailler";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Debrailler uses the rear camera to read Braille on pages, signs, and packaging.";
@@ -396,10 +398,10 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = "0.1";
+				MARKETING_VERSION = "1.0";
 				OTHER_LDFLAGS = "$(inherited) -filelist \"$(DERIVED_FILE_DIR)/Availability.LinkFileList\" \"$(DERIVED_FILE_DIR)/libbraille_ffi.a\" -framework Accelerate";
 				PACKAGE_SKIP_AUTO_EMBEDDING_STATIC_BINARY_FRAMEWORKS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.efisher.debrailler";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -411,8 +413,8 @@
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = "0.1";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.tests";
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.efisher.debrailler.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Debrailler.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Debrailler";
 			};
@@ -425,8 +427,8 @@
 				CURRENT_PROJECT_VERSION = "1";
 				GENERATE_INFOPLIST_FILE = "YES";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = "0.1";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.debrailler.research.tests";
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.efisher.debrailler.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Debrailler.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Debrailler";
 			};

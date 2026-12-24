@@ -97,7 +97,7 @@ def run() -> None:
     require(any(icon.get("size") == "1024x1024" and catalog / icon.get("filename", "") in paths
                 for icon in icons), "Missing iOS app icon")
     strings = json.loads(source("App/Resources/Localizable.xcstrings"))["strings"]
-    for key in ("Credits", "Datasets", "Project", "Licenses", "Open-source licenses",
+    for key in ("Privacy Policy", "Support", "Credits", "Datasets", "Project", "Licenses", "Open-source licenses",
                 "Source code & rebuild instructions", "License text unavailable.",
                 "Chinese Simplified (Pinyin fallback)", "Two-cell Simplified (Pinyin fallback)",
                 "Chinese two-cell Simplified (Pinyin fallback)", "Couldn’t read this page", "Couldn’t read this sign"):
@@ -106,6 +106,9 @@ def run() -> None:
     for key in ("Two-cell Simplified (Pinyin fallback)", "Chinese two-cell Simplified (Pinyin fallback)"):
         russian = strings[key]["localizations"]["ru"]["stringUnit"]["value"]
         require(f'"{russian}"' in scan_ui_tests, f"Russian UI test no longer checks the bundled label: {key}")
+    settings = source("App/Flow/SettingsView.swift")
+    for page in ("support", "privacy"):
+        require(f"https://debrailler.heyimjenya.dev/{page}/" in settings, f"Missing {page} link in Settings")
     credits = source("App/Flow/CreditsView.swift")
     for url in ("https://github.com/debrailler",
                 "https://github.com/IlyaOvodov/AngelinaDataset",

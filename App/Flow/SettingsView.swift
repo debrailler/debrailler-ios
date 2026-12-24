@@ -11,7 +11,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 24) {
                 appearanceSection
                 recognitionSection
-                creditsSection
+                informationSection
             }
             .frame(maxWidth: 540, alignment: .leading)
             .padding(.horizontal, 24)
@@ -60,29 +60,46 @@ struct SettingsView: View {
         }
     }
 
-    private var creditsSection: some View {
-        NavigationLink {
-            CreditsView()
-        } label: {
-            HStack(spacing: 12) {
-                rowIcon("info.circle")
-                Text("Credits")
-                    .font(.body.weight(.medium))
-                    .foregroundStyle(Paper.ink)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Paper.muted.opacity(0.65))
-                    .accessibilityHidden(true)
+    private var informationSection: some View {
+        VStack(spacing: 0) {
+            Link(destination: URL(string: "https://debrailler.heyimjenya.dev/privacy/")!) {
+                informationRow("Privacy Policy", icon: "hand.raised")
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 13)
-            .frame(minHeight: 58)
-            .contentShape(Rectangle())
+            .accessibilityIdentifier("privacyPolicyLink")
+            rowDivider
+            Link(destination: URL(string: "https://debrailler.heyimjenya.dev/support/")!) {
+                informationRow("Support", icon: "questionmark.circle")
+            }
+            .accessibilityIdentifier("supportLink")
+            rowDivider
+            NavigationLink {
+                CreditsView()
+            } label: {
+                informationRow("Credits", icon: "info.circle", external: false)
+            }
+            .accessibilityIdentifier("creditsRow")
         }
         .buttonStyle(SettingsRowButtonStyle())
+        .clipShape(.rect(cornerRadius: Paper.radius))
         .modifier(PaperPanel())
-        .accessibilityIdentifier("creditsRow")
+    }
+
+    private func informationRow(_ title: LocalizedStringKey, icon: String, external: Bool = true) -> some View {
+        HStack(spacing: 12) {
+            rowIcon(icon)
+            Text(title)
+                .font(.body.weight(.medium))
+                .foregroundStyle(Paper.ink)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: external ? "arrow.up.right" : "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Paper.muted.opacity(0.65))
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 13)
+        .frame(minHeight: 58)
+        .contentShape(Rectangle())
     }
 
     private var themeRow: some View {
